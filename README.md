@@ -1,8 +1,15 @@
-# Signature Window & Door: website design concept, v2.2
+# Signature Window & Door: website design concept, v2.3
 
 A clickable concept for the redesign. Open `index.html` (homepage) and `windows/fiberglass/index.html` (Fiberglass Windows, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
 v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [Coates Design](https://coatesdesign.com/), [Needham Construction](https://www.needhamconstruction.net/) and [RW Anderson Homes](https://rwandersonhomes.com/).
+
+## v2.3: live-site hero layout, gradient on every black section
+
+- **Hero:** set up as on the live site. "Signature Window & Door Replacement" is a small line above the large "Providing dedicated service to the Greater Seattle Area since 1999". The two hero buttons are gone because the header already has the phone number and Schedule button.
+- **H1 kept for SEO:** the live homepage's H1, "Professional Window & Door Replacement in Seattle for Homeowners", is still the page's H1. It is the small line at the top of the "What To Expect" section.
+- **Gradient:** every black section uses the doors-section gradient, a soft brand-blue glow on one side and the landing-page amber on the other. Where two black sections meet, the gradient continues across them without a seam.
+- **Spacing:** the empty light band under the window tiles is gone. The tiles now run straight into the black "Fiberglass vs. Vinyl" section.
 
 ## v2.2: black base, quiet brand accents, gradient door carousel
 
