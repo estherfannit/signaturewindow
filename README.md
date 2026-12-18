@@ -1,75 +1,49 @@
-# Signature Window & Door: website design concept (Dec 22 deliverable)
+# Signature Window & Door: website design concept, v2
 
-A clickable concept for the redesign, built from the Dec 15 recap and Danny's 12/15 email.
-Open `index.html` (homepage) and `windows/fiberglass/index.html` (interior service page, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
+A clickable concept for the redesign. Open `index.html` (homepage) and `windows/fiberglass/index.html` (Fiberglass Windows, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
-## What's in the concept
+v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [Coates Design](https://coatesdesign.com/), [Needham Construction](https://www.needhamconstruction.net/) and [RW Anderson Homes](https://rwandersonhomes.com/).
 
-**Homepage** (`index.html`)
-1. Top bar with the monthly special and a live office-hours status. During Mon–Fri 8–5 it says the team is in; after hours it steers visitors to online booking.
-2. Full-bleed hero built for background video (Signature's new homepage film), with headline animation and a "Meet Brent & Danny" video card.
-3. Trust strip: since 1999, lifetime warranty (product + install), same-day quote, Infinity by Marvin.
-4. Family section: layered photos, owner sign-off. This answers Danny's ask for a more family-oriented, personal feel.
-5. Fiberglass feature (dark, layered): fiberglass leads the homepage.
-6. Services as an editorial grid, with whole-house replacement first.
-7. A four-step process ("calm, clear and never pushy").
-8. Before-and-after projects in a horizontal scroller.
-9. Reviews styled after the custom review hub.
-10. A three-step booking widget: pick the project, a day and a three-hour arrival window, then contact details.
-11. Monthly promotion band, service-area map, FAQ (which also feeds the chatbot) and footer CTA.
-12. Floating chat (stand-in for tawk.to) and a sticky Call / Book bar on mobile.
+## What we took from the references
 
-**Fiberglass Windows** (`windows/fiberglass/index.html`)
-- Video-ready hero, sticky jump navigation.
-- A callout for the vinyl searcher: it validates the vinyl search, then makes the case for fiberglass.
-- Three feature rows (weather, slim frames, full-frame installation).
-- A fiberglass vs. vinyl vs. wood comparison table, with fiberglass highlighted first.
-- Window styles (hopper is included to protect that ranking), a lifetime-warranty seal framed as peace of mind, FAQ and a booking CTA.
+| Reference | What it does | Where it shows up here |
+|---|---|---|
+| All three | Dark, quiet palette (charcoal, near-black, forest green); photography does the talking | Evergreen-charcoal base with warm stone sections; orange only as a small accent |
+| All three | Full-bleed hero with a small caption, logo and menu icon only | Full-screen footage from Signature's film; headline sits bottom-left |
+| Coates, RW | Light, airy sans-serif with small, letter-spaced uppercase labels | Jost (light) for headings and body, small tracked labels throughout |
+| Coates | Staggered, overlapping photos with lots of empty space and short captions | The photo section under "Discover The Signature Difference" |
+| RW | 50/50 image-and-text panels with no gutters | Special Offers, the consultation form, most of the fiberglass page |
+| RW | A project carousel with captions on the images and a progress bar | The doors carousel |
+| Needham | Bold statement on the left, copy on the right; an owner quote over a team photo | "What To Expect", and the Brent & Danny section |
+| All three | Centered logo in the footer with small link columns | Footer |
+| RW, Coates | Full-screen menu | Menu icon opens a full-screen menu that keeps the live site's menu items |
 
-## Visual system (maps to Elementor Global Colors / Fonts)
+Kept for conversion, which the references don't need: the phone number and "Schedule a Consultation" button in the header, the December special bar, the chat button and a Call / Schedule bar on phones.
+
+## Copy
+All copy is the current site's copy, unchanged: the homepage, the Fiberglass Windows page, the menu and footer, the 8 Google reviews shown on the live homepage, and the owners line from the About page. The only new words are small photo captions and section labels (for example "Windows", "Installation", "Shoreline, WA").
+
+## Images
+- **Google Drive library:** job photos (installs, crews, trucks, doors, black-frame fiberglass, waterfront sliders, craftsman homes) plus one Marvin interior. Files prefixed `d-` in `assets/img/`.
+- **signaturewindow.com:** logo, the Shoreline before-and-after pairs, the consultation photo, two door photos and the Infinity banner.
+- **Signature's brand film:** the hero background loop, the owners still and the full film in the "Watch our story" pop-up (`assets/video/`).
+
+## Visual system (Elementor Global Colors / Fonts)
 
 | Token | Hex | Use |
 |---|---|---|
-| Primary Dark | `#0b1a2e` | Dark sections, footer |
-| Primary (brand blue) | `#13305a` | Headlines, booking section |
-| Accent (landing-page orange) | `#e8752a` | CTAs, italic highlights, markers |
-| Fir (PNW green) | `#2e4a3f` | Warranty band, used sparingly |
-| Warm stone | `#faf7f2` / `#f3ede3` | Backgrounds in place of stark white |
-| Text | `#16202c` | Body copy |
+| Night | `#121716` | Footer, deepest panels |
+| Evergreen Charcoal | `#1a201f` | Main dark sections |
+| Stone | `#f5f2ec` | Light sections |
+| Accent (landing-page orange) | `#d4762f` | Buttons, labels, small details |
+| Text on light | `#1d2322` | Body copy |
 
-Type: **Fraunces** for display (an editorial serif, for the premium, custom feel Danny's references share) and **Manrope** for body. Both are Google Fonts and available in Elementor.
-
-Using warm stone, orange and fir alongside the brand blue keeps Signature visually distinct from Infinity Replacement's blue-and-white.
+Fonts: **Jost** (headings and body, Google Fonts) and **Cormorant Garamond Italic** (quotes and reviews).
 
 ## Motion (all native Elementor Pro, no custom plugins)
-- Scroll reveals → Entrance Animations
-- Parallax on layered images → Motion Effects (vertical scroll)
-- Image "unmask" on scroll → Motion Effects or a CSS class
-- Sticky header that turns solid → Sticky header + scroll effect
-- Number counter → Counter widget
-- Logo marquee and spinning badge → a small CSS snippet in Site Settings → Custom CSS
-- Background video in the hero → Section background video
+Background video (section background video), sticky header that turns solid (header scroll effect), full-screen menu (Popup), reveals and image "unveil" on scroll (Entrance Animations or Motion Effects), gentle parallax (Motion Effects), door carousel (Carousel widget), before-and-after slider (small HTML widget), film pop-up (Video lightbox).
 
-## Real content now in the concept (pulled from signaturewindow.com)
-- **Logo:** Signature's logo, shown white over dark sections and in full color on the light header.
-- **Hero video:** a 22-second muted loop cut from Signature's own brand film (van, truck, in-home consult, cutting station, Infinity sticker, installs). "Meet Brent & Danny" opens the full 2-minute film. Both are in `assets/video/`.
-- **Photos:** Signature's own consultation and installer shots, the Shoreline case study's before-and-after pairs, and gallery images from the Marvin library.
-- **Phone:** (253) 887-7792, the number on the live site. Swap in the tracked number at build.
-- **Reviews:** short excerpts of real reviews from the review hub, with reviewer names and sources as published there.
-- **Stats:** 4.9 stars, 620+ reviews, A+ BBB since 2000, office in Kent, WA.
-- **Promotion:** the December special, up to 20% off the entire order, minimum 2 windows or 1 door.
-- **Warranty wording:** matches the live site: a *Limited* Lifetime Product Warranty and a Lifetime Installation Warranty. The recap says "lifetime warranty on both"; please confirm the exact wording with Brent before launch.
-- **SEO:** both pages use the live titles and meta descriptions.
-- **Links:** nav, service, service-area and footer links point to the live URLs.
-
-## Still to swap or confirm
-- The team headshots and other Drive library photos aren't used yet. They'd suit the About page.
-- The garage fire door card uses a door-installer photo. Swap in a real fire-door shot if Signature has one.
-- A few in-copy links (vinyl comparison, blog) are still `#` because the live URL wasn't confirmed.
-- The booking widget and chat are front-end mockups (see production notes).
-
-## Production notes
-- **Booking:** Elementor multi-step form → booking tool → MarketSharp lead with the appointment time. The old calendar is gone, so this needs the new tool.
-- **Chat:** tawk.to trained on services and FAQs. It doesn't quote prices and declines repair, commercial and new-construction requests.
-- **Financing:** always "available through Service Finance", never in-house.
-- **SEO:** keep URLs, titles, meta, headings, alt text and schema; map every URL before the build; set up conversion tracking before launch.
+## To confirm before Tuesday
+- **Warranty wording differs across the live site.** The homepage says "Lifetime Product Warranty", the reviews page says "Limited Lifetime Product Warranty", and the fiberglass page says "lifetime warranty on installation". The concept uses each page's own wording; Brent should pick one.
+- The phone number is the live one. Swap in the tracked number at build.
+- Booking calendar, MarketSharp and tawk.to are not wired up. The form and chat button show the layout only.

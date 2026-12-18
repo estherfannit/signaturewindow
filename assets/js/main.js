@@ -1,130 +1,92 @@
-/* Signature Window & Door — concept interactions.
-   Everything here maps to stock Elementor Pro features (Motion Effects,
-   Sticky header, Entrance animations, Counter widget, Form widget multi-step),
-   so the production build needs no custom plugin. */
+/* Signature Window & Door: concept v2 interactions.
+   Each behaviour has a stock Elementor Pro equivalent (sticky header with
+   scroll effect, Popup for the full-screen menu, Entrance Animations, Motion
+   Effects, Carousel widget, Before/After via a small HTML widget, Video
+   lightbox), so the production build needs no custom plugin. */
 (function () {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* Header goes solid after the hero */
+  /* Sticky header after the hero; full-screen menu */
   const header = $(".header");
+  const hero = $(".hero, .p-hero");
   const onScroll = () => {
-    if (header && header.classList.contains("header--overlay")) {
-      header.classList.toggle("is-solid", window.scrollY > 60);
-    }
-    if (innerWidth < 760) return;
-    // Parallax
-    $$("[data-parallax]").forEach((el) => {
+    const limit = hero ? hero.offsetHeight - 120 : 80;
+    header.classList.toggle("is-solid", scrollY > limit);
+    if (innerWidth > 820) $$("[data-parallax]").forEach((el) => {
       const r = el.getBoundingClientRect();
-      const speed = parseFloat(el.dataset.parallax) || 0.1;
-      const off = (r.top + r.height / 2 - innerHeight / 2) * speed;
-      el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const img = el.querySelector("img");
+      const off = ((r.top + r.height / 2) - innerHeight / 2) * -0.06;
+      if (img) img.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0) scale(1.12)`;
     });
   };
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  const burger = $(".burger");
+  burger && burger.addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  $$(".menu a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") document.body.classList.remove("menu-open"); });
 
   /* Reveal on scroll */
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }),
-    { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-  );
-  $$(".reveal, .clip").forEach((el) => io.observe(el));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".rv, .unveil").forEach((el) => io.observe(el));
 
-  /* Counters */
-  const co = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target, to = parseFloat(el.dataset.count), dec = (el.dataset.count.split(".")[1] || "").length;
-    const t0 = performance.now(), dur = 1600;
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - p, 3));
-      el.textContent = v.toFixed(dec) + (el.dataset.suffix || "");
-      if (p < 1) requestAnimationFrame(tick);
+  /* Door carousel with progress bar */
+  const car = $("#doorCar");
+  if (car) {
+    const bar = $(".car-progress i");
+    const upd = () => {
+      const max = car.scrollWidth - car.clientWidth, w = car.clientWidth / car.scrollWidth;
+      bar.style.width = (w * 100) + "%";
+      bar.style.left = (max ? (car.scrollLeft / max) * (100 - w * 100) : 0) + "%";
     };
-    requestAnimationFrame(tick);
-    co.unobserve(el);
-  }), { threshold: 0.6 });
-  $$("[data-count]").forEach((el) => co.observe(el));
-
-  /* Horizontal project scroller */
-  $$("[data-scroll]").forEach((btn) => btn.addEventListener("click", () => {
-    const track = $(btn.dataset.target);
-    track.scrollBy({ left: (btn.dataset.scroll === "next" ? 1 : -1) * track.clientWidth * 0.7, behavior: "smooth" });
-  }));
-
-  /* Office hours: phones answered Mon–Fri 8–5 Pacific. After hours, steer to calendar/form. */
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-  const open = now.getDay() >= 1 && now.getDay() <= 5 && now.getHours() >= 8 && now.getHours() < 17;
-  $$("[data-hours-status]").forEach((el) => {
-    el.classList.toggle("closed", !open);
-    el.textContent = open
-      ? "Our team is in the office now, Mon–Fri 8 AM–5 PM"
-      : "We're out of the office. Book online anytime and we'll confirm first thing";
-  });
-  $$("[data-after-hours]").forEach((el) => { if (!open) el.textContent = el.dataset.afterHours; });
-
-  /* 3-step booking (production: Elementor multi-step form → booking tool → MarketSharp lead) */
-  const booker = $("#booker");
-  if (booker) {
-    let step = 0;
-    const steps = $$(".bstep", booker), bars = $$(".booker-progress span", booker);
-    const go = (n) => {
-      step = n;
-      steps.forEach((s, i) => s.classList.toggle("on", i === n));
-      bars.forEach((b, i) => b.classList.toggle("on", i <= n));
-    };
-    // build next 5 weekdays
-    const days = $(".days", booker);
-    if (days) {
-      const d = new Date(); let added = 0;
-      while (added < 5) {
-        d.setDate(d.getDate() + 1);
-        if (d.getDay() === 0) continue;
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "day" + (added === 0 ? " sel" : "");
-        b.innerHTML = `${d.toLocaleDateString("en-US", { weekday: "short" })}<b>${d.getDate()}</b>${d.toLocaleDateString("en-US", { month: "short" })}`;
-        days.appendChild(b); added++;
-      }
-    }
-    booker.addEventListener("click", (e) => {
-      const c = e.target.closest(".choice, .day");
-      if (c) {
-        $$(c.classList.contains("day") ? ".day" : ".choice", c.parentElement).forEach((x) => x.classList.remove("sel"));
-        c.classList.add("sel");
-      }
-      if (e.target.closest("[data-next]")) go(Math.min(step + 1, steps.length - 1));
-      if (e.target.closest("[data-back]")) go(Math.max(step - 1, 0));
-    });
-    booker.addEventListener("submit", (e) => { e.preventDefault(); go(steps.length - 1); });
-    go(0);
+    car.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+    $$("[data-car]").forEach((b) => b.addEventListener("click", () =>
+      car.scrollBy({ left: (b.dataset.car === "next" ? 1 : -1) * car.clientWidth * 0.6, behavior: "smooth" })));
   }
 
-  /* Chat (production: tawk.to widget, trained on services + FAQs) */
-  const chatBtn = $(".chat-bubble"), chat = $(".chat-panel");
-  if (chatBtn && chat) chatBtn.addEventListener("click", () => chat.classList.toggle("on"));
-
-  /* Jump-nav active state on interior pages */
-  const jumps = $$(".jump a");
-  if (jumps.length) {
-    const so = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) jumps.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-40% 0px -55% 0px" });
-    jumps.forEach((a) => { const t = $(a.getAttribute("href")); if (t) so.observe(t); });
+  /* Before / after slider with room tabs */
+  const ba = $("#ba");
+  if (ba) {
+    const before = $(".ba-before", ba), handle = $(".ba-handle", ba), after = $(".ba-after", ba);
+    const set = (x) => {
+      const r = ba.getBoundingClientRect(), p = Math.min(100, Math.max(0, ((x - r.left) / r.width) * 100));
+      before.style.clipPath = `inset(0 ${100 - p}% 0 0)`; handle.style.left = p + "%";
+    };
+    let drag = false;
+    ba.addEventListener("pointerdown", (e) => { drag = true; set(e.clientX); ba.setPointerCapture(e.pointerId); });
+    ba.addEventListener("pointermove", (e) => drag && set(e.clientX));
+    ba.addEventListener("pointerup", () => (drag = false));
+    $$("#baTabs button").forEach((b) => b.addEventListener("click", () => {
+      $$("#baTabs button").forEach((x) => x.classList.toggle("on", x === b));
+      const root = after.getAttribute("src").replace(/shoreline-after-[a-z]+\.jpg$/, "");
+      after.src = `${root}shoreline-after-${b.dataset.k}.jpg`;
+      before.src = `${root}shoreline-before-${b.dataset.k}.jpg`;
+    }));
   }
-})();
 
-/* Brand film modal */
-(function () {
-  const modal = document.getElementById("film");
-  if (!modal) return;
-  const video = modal.querySelector("video");
-  const close = () => { modal.hidden = true; video.pause(); };
-  document.querySelectorAll("[data-film]").forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault(); modal.hidden = false; video.play().catch(() => {});
-  }));
-  modal.querySelector(".film-close").addEventListener("click", close);
-  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+  /* Film lightbox */
+  const modal = $("#film");
+  if (modal) {
+    const v = $("video", modal), close = () => { modal.hidden = true; v.pause(); };
+    $$("[data-film]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); modal.hidden = false; v.play().catch(() => {}); }));
+    $(".film-close", modal).addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+  }
+
+  /* Interior page: in-page section nav highlights as you read */
+  const links = $$(".toc a");
+  if (links.length) {
+    const so = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    links.forEach((a) => { const t = $(a.getAttribute("href")); t && so.observe(t); });
+  }
 })();

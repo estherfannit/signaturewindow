@@ -7,376 +7,334 @@
 <meta name="description" content="Signature Window &amp; Door Replacement proudly serves Seattle with high-quality window &amp; door replacement. Experience since 1999 and lifetime warranties. Call Now!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
-<!-- Top bar: monthly special + live office-hours status -->
-<div class="topbar">
-  <span class="status" data-hours-status>Our team is in the office now, Mon–Fri 8 AM–5 PM</span>
-  <span class="promo"><b>December special:</b> <a href="#promo">Up to 20% off your entire order →</a></span>
-</div>
+<div class="announce"><b>DECEMBER SPECIAL:</b> Up to 20% Off Entire Order Plus Flexible Payment Options. <a href="https://www.signaturewindow.com/specials/">See Details</a></div>
 
-<header class="header header--overlay">
-  <a class="logo" href="index.html">
-    <img class="logo-img" src="assets/img/logo.png" alt="Signature Window &amp; Door Replacement" width="337" height="90">
-  </a>
-  <nav class="nav">
-    <a href="windows/fiberglass/">Fiberglass Windows</a>
-    <a href="https://www.signaturewindow.com/windows/">Windows</a>
-    <a href="https://www.signaturewindow.com/doors/">Doors</a>
-    <a href="#projects">Projects</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#family">About</a>
-  </nav>
-  <div class="header-cta">
-    <a class="phone" href="tel:+12538877792" data-phone>(253) 887-7792</a>
-    <a class="btn" href="#book">Book a Consultation</a>
-    <button class="menu-toggle" aria-label="Menu">☰</button>
+<header class="header">
+  <a class="logo" href="./"><img src="assets/img/logo.png" alt="Signature Window &amp; Door Replacement" width="337" height="90"></a>
+  <div class="h-right">
+    <a class="h-phone" href="tel:+12538877792"><span>Call Today</span>253-887-7792</a>
+    <a class="btn" href="#consult">Schedule a Consultation</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 
-<!-- HERO: full-bleed background video (Signature's new homepage film) -->
+<nav class="menu" aria-label="Main">
+  <div class="menu-nav">
+    <div><h4>Windows</h4><ul><li><a href="windows/fiberglass/">Fiberglass Windows</a></li><li><a href="https://www.signaturewindow.com/windows/wood/">Wood Windows</a></li><li><a href="https://www.signaturewindow.com/windows/wood-clad/">Wood Clad Windows</a></li><li><a href="https://www.signaturewindow.com/windows/specialty/">Specialty Windows</a></li></ul></div>
+    <div><h4>Doors</h4><ul><li><a href="https://www.signaturewindow.com/doors/entry/">Entry Doors</a></li><li><a href="https://www.signaturewindow.com/doors/fiberglass/">Fiberglass Entry Doors</a></li><li><a href="https://www.signaturewindow.com/doors/steel/">Steel Entry Doors</a></li><li><a href="https://www.signaturewindow.com/doors/wood/">Wood Entry Doors</a></li><li><a href="https://www.signaturewindow.com/doors/french/">French Doors</a></li><li><a href="https://www.signaturewindow.com/doors/sliding-doors/">Sliding Patio Doors</a></li></ul></div>
+    <div><h4>About</h4><ul><li><a href="https://www.signaturewindow.com/about/">About</a></li><li><a href="https://www.signaturewindow.com/about/">Our Staff</a></li><li><a href="https://www.signaturewindow.com/service-area/">Service Area</a></li><li><a href="https://www.signaturewindow.com/blog/">Blog</a></li><li><a href="https://www.signaturewindow.com/careers/">Careers</a></li></ul></div>
+    <div><h4>Case Studies</h4><ul><li><a href="https://www.signaturewindow.com/case-studies/bifold-door-issaquah-wa/">Bifold Door Issaquah WA</a></li><li><a href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Whole-House Window Replacement in Shoreline WA</a></li></ul></div>
+    <div><h4>Brand</h4><ul><li><a href="https://www.signaturewindow.com/brand/infinity-by-marvin/">Infinity by Marvin</a></li><li><a href="https://www.signaturewindow.com/brand/provia/">ProVia</a></li><li><a href="https://www.signaturewindow.com/brand/marvin/">Marvin</a></li></ul></div>
+    <div><h4>Gallery</h4><ul><li><a href="https://www.signaturewindow.com/gallery/">Gallery</a></li><li><a href="https://www.signaturewindow.com/testimonials/">Reviews</a></li><li><a href="https://www.signaturewindow.com/window-replacement-pricing-guide/">Window Replacement Pricing Guide</a></li><li><a href="https://www.signaturewindow.com/specials/">Specials</a></li><li><a href="#consult">Contact Us</a></li></ul></div>
+  </div>
+  <div class="menu-side">
+    <img src="assets/img/d-waterfront-slider.jpg" alt="">
+    <div class="info"><span class="label">Call Today</span><p style="font-size:30px;font-weight:300;margin:10px 0 18px"><a href="tel:+12538877792">253-887-7792</a></p><p class="mute">22613 68th Avenue S Kent, WA 98032<br>Monday - Friday · 8AM – 5PM</p><a class="btn" href="#consult">Schedule a Consultation</a></div>
+  </div>
+</nav>
+
+<!-- HERO: full-bleed footage from Signature's own film, caption bottom-left -->
 <section class="hero">
-  <div class="bg">
-    <!-- B-roll cut from Signature's own brand film -->
-    <video autoplay muted loop playsinline poster="assets/img/hero-poster.jpg"><source src="assets/video/hero-loop.mp4" type="video/mp4"></video>
-  </div>
-  <div class="hero-inner">
+  <video autoplay muted loop playsinline poster="assets/img/hero-poster.jpg"><source src="assets/video/hero-loop.mp4" type="video/mp4"></video>
+  <div class="hero-cap">
     <div>
-      <span class="eyebrow">Family-run in Seattle since 1999</span>
-      <h1 style="margin-top:22px">
-        <span class="line"><span>Windows made</span></span>
-        <span class="line"><span>for the homes</span></span>
-        <span class="line"><span>we <em class="accent">grew up</em> in.</span></span>
-      </h1>
-      <p class="lede">Infinity by Marvin fiberglass windows and ProVia doors, installed by our own crews and backed by a Limited Lifetime Product Warranty and a Lifetime Installation Warranty.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#book">Book Your Free Consultation <span class="arrow">→</span></a>
-        <a class="btn btn--ghost" href="tel:+12538877792" data-after-hours="Book online, we'll call you first thing">Call (253) 887-7792</a>
-      </div>
+      <span class="label fade-up">Providing dedicated service to the Greater Seattle Area since 1999</span>
+      <h1 class="fade-up d2">Professional Window &amp; Door Replacement in Seattle for Homeowners</h1>
     </div>
-    <aside class="hero-card reveal reveal-d2">
-      <a class="play" href="#film" data-film>
-        <i>▶</i>
-        <span><b>Meet Brent &amp; Danny</b><br><small style="opacity:.75">2 min · Why we still run this like a family business</small></span>
-      </a>
-      <hr>
-      <div style="display:flex;gap:16px;align-items:center">
-        <span class="stars">★★★★★</span>
-        <small style="opacity:.85"><b>4.9</b> from 620+ reviews · A+ BBB · <a href="#reviews">Read reviews</a></small>
-      </div>
-    </aside>
-  </div>
-  <div class="hero-scroll">Scroll</div>
-</section>
-
-<!-- Trust numbers -->
-<section class="trust">
-  <div><div class="num" data-count="1999">1999</div><div class="lbl">Family-owned and operated, now in our second generation</div></div>
-  <div><div class="num">Lifetime</div><div class="lbl">Installation warranty, plus a limited lifetime product warranty</div></div>
-  <div><div class="num">Same-day</div><div class="lbl">Written quote at your kitchen table. No pressure, no games</div></div>
-  <div><div class="num"><span data-count="4.9">4.9</span>★</div><div class="lbl">From 620+ homeowner reviews on Google, Angi and Yelp</div></div>
-</section>
-
-<!-- Family / intro -->
-<section class="section wrap" id="family">
-  <div class="split">
-    <div class="stack reveal">
-      <div class="media m1" data-parallax="-0.05"><img src="assets/img/consultation.jpg" alt="Signature consultant reviewing window options with homeowners at their coffee table" loading="lazy"></div>
-      <div class="media m2" data-parallax="0.08"><img src="assets/img/installer-arch.jpg" alt="Signature installer fitting an arched window into a brick opening" loading="lazy"></div>
-      <div class="badge"><span><b>25+</b>years in<br>Seattle homes</span></div>
-    </div>
-    <div class="reveal reveal-d1">
-      <span class="eyebrow">A family business, on purpose</span>
-      <h2 style="margin:22px 0 28px">We treat your home like it's the one we <em class="accent">grew up</em> in.</h2>
-      <p class="lede">Brent's father co-founded Signature in 1999, and Brent grew up around the business. Today he and Danny run it as second-generation owners, with the same promise: do it right, and stand behind it for life.</p>
-      <p style="color:var(--ink-soft)">You'll meet one consultant, get honest advice about what your home actually needs, and receive a written quote that same day. Our own installers do the work, and they leave your home cleaner than they found it.</p>
-      <div class="signature-line">Brent Lucas &amp; Danny Lismore<small>Owners, Signature Window &amp; Door Replacement</small></div>
-      <a class="link-arrow" href="https://www.signaturewindow.com/about/" style="margin-top:30px">Our story →</a>
+    <div class="hero-actions fade-up d3">
+      <a class="btn" href="#consult">Request a Free Consultation</a>
+      <a class="btn btn--line" href="tel:+12538877792">Call Today 253-887-7792</a>
     </div>
   </div>
+  <span class="hero-line"></span>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>North Seattle</span><span>Bellevue</span><span>Kirkland</span><span>Mercer Island</span><span>Issaquah</span><span>Redmond</span><span>Sammamish</span><span>Shoreline</span>
-    <span>North Seattle</span><span>Bellevue</span><span>Kirkland</span><span>Mercer Island</span><span>Issaquah</span><span>Redmond</span><span>Sammamish</span><span>Shoreline</span>
-  </div>
-</div>
-
-<!-- Fiberglass first -->
-<section class="section wrap fiber on-dark">
-  <span class="ring" style="width:900px;height:900px;right:-300px;top:-200px"></span>
-  <span class="ring" style="width:600px;height:600px;right:-150px;top:-50px"></span>
-  <div class="grid">
-    <div class="reveal">
-      <span class="eyebrow">Our flagship · Infinity by Marvin</span>
-      <h2 style="margin:22px 0 26px">Fiberglass. Built for <em class="accent">Northwest</em> weather.</h2>
-      <p class="lede">Infinity windows are made from Ultrex<sup>®</sup> pultruded fiberglass. It's stronger than vinyl, doesn't rot like wood, and holds its shape through decades of rain and temperature swings.</p>
-      <div class="fiber-pills">
-        <div class="pill"><b>Stays square</b><span>Expands and contracts with the glass, so seals stay tight</span></div>
-        <div class="pill"><b>Slim, elegant frames</b><span>More glass, more light, and sightlines that suit a craftsman</span></div>
-        <div class="pill"><b>A finish that lasts</b><span>Factory finish resists fading, chalking and peeling</span></div>
-        <div class="pill"><b>Lifetime peace of mind</b><span>Limited lifetime product warranty and lifetime installation warranty</span></div>
-      </div>
-      <a class="btn" href="windows/fiberglass/">Explore Fiberglass Windows <span class="arrow">→</span></a>
+<!-- WHAT TO EXPECT: Needham-style statement + list -->
+<section class="dark sec wrap">
+  <div class="intro">
+    <div class="rv">
+      <span class="label">What To Expect</span>
+      <h2 style="margin-top:22px">Discover The Signature Difference</h2>
     </div>
-    <div class="media clip" data-parallax="0.06">
-      <img src="assets/img/fiberglass-black-kitchen.jpg" alt="Black Infinity fiberglass casement window over a kitchen sink, autumn trees outside" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section wrap" id="services">
-  <div class="svc-head">
-    <div class="reveal">
-      <span class="eyebrow">What we do</span>
-      <h2 style="margin-top:20px;max-width:16ch">Whole-house replacement, done once and done right.</h2>
-    </div>
-    <p class="lede reveal reveal-d1" style="max-width:40ch">Full-frame window replacement and premium exterior doors for single-family homes across North Seattle and the Eastside.</p>
-  </div>
-  <div class="services">
-    <a class="svc s-a reveal" href="https://www.signaturewindow.com/windows/"><img src="assets/img/craftsman-exterior-black.jpg" alt="Stone-and-shingle home with black fiberglass windows" loading="lazy"><span class="tag">Most popular</span><span class="go">→</span>
-      <h3>Whole-House Window Replacement</h3><p>Every window, one consultation, one install crew and one warranty. The way most of our clients start.</p></a>
-    <a class="svc s-b reveal reveal-d1" href="windows/fiberglass/"><img src="assets/img/lake-view-windows.jpg" alt="Vaulted living room with walls of windows overlooking a lake" loading="lazy"><span class="go">→</span>
-      <h3>Fiberglass Windows</h3><p>Infinity by Marvin, our recommended window for Northwest homes.</p></a>
-    <a class="svc s-c reveal" href="https://www.signaturewindow.com/doors/entry/"><img src="assets/img/entry-door-blue.jpg" alt="Navy ProVia entry door with sidelites on a brick porch" loading="lazy"><span class="go">→</span>
-      <h3>Entry Doors</h3><p>ProVia entry doors that look stunning and lock up tight.</p></a>
-    <a class="svc s-d reveal reveal-d1" href="https://www.signaturewindow.com/doors/sliding-doors/"><img src="assets/img/bifold-living.jpg" alt="Wide bifold door opening a living room to the garden" loading="lazy"><span class="go">→</span>
-      <h3>Sliding, French &amp; Bifold</h3><p>Open a wall to the view with doors up to 20 feet wide.</p></a>
-    <a class="svc s-e reveal reveal-d2" href="https://www.signaturewindow.com/doors/"><img src="assets/img/installer-door.jpg" alt="Signature installer finishing a wood door" loading="lazy"><span class="go">→</span>
-      <h3>Garage Fire Doors</h3><p>Code-rated doors between your home and garage, for peace of mind.</p></a>
-  </div>
-  <p style="margin-top:34px;color:var(--ink-soft);font-size:15px">Also: <a href="#">Hopper windows</a> · <a href="#">Casement</a> · <a href="#">Double-hung</a> · <a href="#">Picture windows</a> · <a href="#">Wood vs. fiberglass vs. vinyl</a></p>
-</section>
-
-<!-- Process -->
-<section class="section wrap process">
-  <div class="split" style="align-items:end">
-    <div class="reveal"><span class="eyebrow">How it works</span><h2 style="margin-top:20px">Calm, clear and <em class="accent">never pushy.</em></h2></div>
-    <p class="lede reveal reveal-d1">Replacing windows is a big decision. Our process gives you straight answers and room to decide, with no high-pressure closers.</p>
-  </div>
-  <div class="steps">
-    <div class="step reveal"><h3>Book a time</h3><p>Pick a three-hour window online or call our office. We'll confirm by text.</p></div>
-    <div class="step reveal reveal-d1"><h3>Kitchen-table consult</h3><p>We measure, listen, and show real samples. You'll get a written quote that same day.</p></div>
-    <div class="step reveal reveal-d2"><h3>Custom build</h3><p>Your windows are made to your home's exact openings. We keep you updated the whole way.</p></div>
-    <div class="step reveal reveal-d3"><h3>Expert install</h3><p>Our own crews, careful installation, a clean home, and a lifetime installation warranty.</p></div>
-  </div>
-</section>
-
-<!-- Projects -->
-<section class="section projects" id="projects">
-  <div class="wrap svc-head">
-    <div class="reveal"><span class="eyebrow">Before &amp; after</span><h2 style="margin-top:20px">One Shoreline home, before and after.</h2></div>
-    <div class="scroll-ctrl">
-      <button data-scroll="prev" data-target="#projTrack" aria-label="Previous">←</button>
-      <button data-scroll="next" data-target="#projTrack" aria-label="Next">→</button>
-    </div>
-  </div>
-  <div class="h-scroll" id="projTrack">
-    <article class="proj"><div class="media"><div class="ba"><div><img src="assets/img/shoreline-before-exterior.jpg" alt="Before: mid-century exterior, Shoreline WA" loading="lazy"><span class="ba-chip" style="left:14px">Before</span></div><div><img src="assets/img/shoreline-after-exterior.jpg" alt="After: mid-century exterior with black Infinity fiberglass windows, Shoreline WA" loading="lazy"><span class="ba-chip" style="right:14px">After</span></div></div></div>
-      <div class="meta"><div><h4>Mid-century exterior</h4><small>Shoreline · Fogged aluminum swapped for black Infinity fiberglass</small></div><a class="link-arrow" href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Case study</a></div></article>
-    <article class="proj"><div class="media"><div class="ba"><div><img src="assets/img/shoreline-before-living.jpg" alt="Before: living room view, Shoreline WA" loading="lazy"><span class="ba-chip" style="left:14px">Before</span></div><div><img src="assets/img/shoreline-after-living.jpg" alt="After: living room view with black Infinity fiberglass windows, Shoreline WA" loading="lazy"><span class="ba-chip" style="right:14px">After</span></div></div></div>
-      <div class="meta"><div><h4>Living room view</h4><small>Shoreline · Bigger, clearer glass toward the Sound</small></div><a class="link-arrow" href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Case study</a></div></article>
-    <article class="proj"><div class="media"><div class="ba"><div><img src="assets/img/shoreline-before-bedroom.jpg" alt="Before: primary bedroom, Shoreline WA" loading="lazy"><span class="ba-chip" style="left:14px">Before</span></div><div><img src="assets/img/shoreline-after-bedroom.jpg" alt="After: primary bedroom with black Infinity fiberglass windows, Shoreline WA" loading="lazy"><span class="ba-chip" style="right:14px">After</span></div></div></div>
-      <div class="meta"><div><h4>Primary bedroom</h4><small>Shoreline · Slim black frames, same opening</small></div><a class="link-arrow" href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Case study</a></div></article>
-    <article class="proj"><div class="media"><div class="ba"><div><img src="assets/img/shoreline-before-deck.jpg" alt="Before: deck sliding door, Shoreline WA" loading="lazy"><span class="ba-chip" style="left:14px">Before</span></div><div><img src="assets/img/shoreline-after-deck.jpg" alt="After: deck sliding door with black Infinity fiberglass windows, Shoreline WA" loading="lazy"><span class="ba-chip" style="right:14px">After</span></div></div></div>
-      <div class="meta"><div><h4>Deck sliding door</h4><small>Shoreline · New slider and windows on the back of the house</small></div><a class="link-arrow" href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Case study</a></div></article>
-    <article class="proj"><div class="media"><div class="ba"><div><img src="assets/img/shoreline-before-bath.jpg" alt="Before: bathroom, Shoreline WA" loading="lazy"><span class="ba-chip" style="left:14px">Before</span></div><div><img src="assets/img/shoreline-after-bath.jpg" alt="After: bathroom with black Infinity fiberglass windows, Shoreline WA" loading="lazy"><span class="ba-chip" style="right:14px">After</span></div></div></div>
-      <div class="meta"><div><h4>Bathroom</h4><small>Shoreline · Privacy glass and a clean, sealed install</small></div><a class="link-arrow" href="https://www.signaturewindow.com/case-studies/whole-house-window-replacement-shoreline-wa/">Case study</a></div></article>
-  </div>
-  <p class="wrap" style="color:var(--ink-soft);font-size:15px;margin-top:10px">Whole-house replacement in Shoreline, WA: every window replaced with black Infinity by Marvin fiberglass in five days. <a href="https://www.signaturewindow.com/case-studies/">More projects →</a></p>
-</section>
-
-<!-- Reviews: carries the custom review hub look across the site -->
-<section class="section wrap reviews" id="reviews">
-  <div class="svc-head">
-    <div class="reveal"><span class="eyebrow">What our clients say</span><h2 style="margin-top:20px;max-width:14ch">The best part is how we <em class="accent">made them feel.</em></h2></div>
-    <div class="rating-summary reveal reveal-d1">
-      <div class="big-num">4.9</div>
-      <div><span class="stars" style="font-size:22px">★★★★★</span><br><small style="color:var(--ink-soft)">620+ reviews · Google, Angi, Yelp · A+ BBB</small><br><a class="link-arrow" href="https://www.signaturewindow.com/testimonials/" style="margin-top:10px">Visit our review hub →</a></div>
-    </div>
-  </div>
-  <div class="review-grid">
-    <figure class="review big reveal"><blockquote>"Our initial meeting to talk about our project was informative and had no high pressure tactics, it seemed more like a discussion with a family friend… This was the best contractor experience we have had."</blockquote>
-      <figcaption class="who"><span class="avatar">SS</span><span><b>Steven S.</b><br>Window replacement</span><span class="src">Yelp</span></figcaption></figure>
-    <figure class="review reveal reveal-d1"><blockquote>"We are just THRILLED with the windows just installed. Owner (Brent) was involved all the way, and the installation team was amazing."</blockquote>
-      <figcaption class="who"><span class="avatar">LB</span><span><b>L. B.</b><br>Seattle · Fiberglass</span><span class="src">Yelp</span></figcaption></figure>
-    <figure class="review reveal reveal-d2"><blockquote>"We talked to a handful of vendors, did a lot of research, and we finally chose Signature… their workmanship is top notch."</blockquote>
-      <figcaption class="who"><span class="avatar">JL</span><span><b>John L.</b><br>Whole-house windows</span><span class="src">Google</span></figcaption></figure>
-    <figure class="review reveal reveal-d1"><blockquote>"Danny and the team at Signature were awesome! From the initial consultation to installation, Signature was communicative and transparent."</blockquote>
-      <figcaption class="who"><span class="avatar">JB</span><span><b>John B.</b><br>Cougar Mountain, Bellevue</span><span class="src">Yelp</span></figcaption></figure>
-    <figure class="review reveal reveal-d2"><blockquote>"I generally judge a company by how they react to problems… And Signature earned my 5 stars."</blockquote>
-      <figcaption class="who"><span class="avatar">JW</span><span><b>Julie W.</b><br>Seattle</span><span class="src">Yelp</span></figcaption></figure>
-  </div>
-</section>
-
-<!-- Booking: 3-step, pick a 3-hour window → MarketSharp lead -->
-<section class="section wrap book on-dark" id="book">
-  <span class="ring" style="width:700px;height:700px;left:-250px;bottom:-300px"></span>
-  <div class="grid">
-    <div class="reveal">
-      <span class="eyebrow">Book your consultation</span>
-      <h2 style="margin:22px 0 26px">Pick a time. We'll bring the <em class="accent">samples.</em></h2>
-      <p class="lede">An in-home consultation takes about 90 minutes. You'll see real window and door samples, get honest recommendations, and leave with a written quote.</p>
-      <ul class="book-perks">
-        <li>Same-day written quote, with no pressure to sign</li>
-        <li>Flexible financing available through Service Finance</li>
-        <li>Instant text confirmation of your appointment</li>
-        <li>Phones answered Mon–Fri, 8 AM–5 PM. Online booking is open 24/7</li>
+    <div class="rv rv-d1">
+      <ul class="diff-list">
+        <li><span>01</span>Local &amp; Family-Owned and Operated Since 1999</li>
+        <li><span>02</span>Lifetime Product Warranty</li>
+        <li><span>03</span>Lifetime installation Warranty</li>
+        <li><span>04</span>Infinity From Marvin® regional dealer</li>
+        <li><span>05</span>ProVia fiberglass and steel door partner</li>
+        <li><span>06</span>100% satisfaction guarantee</li>
       </ul>
+      <a class="btn btn--line" href="https://www.signaturewindow.com/about/">About Us</a>
     </div>
-    <form class="booker reveal reveal-d1" id="booker" novalidate>
-      <div class="booker-progress"><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
 
-      <div class="bstep">
-        <h3>What are you thinking about?</h3>
-        <p class="hint">Step 1 of 3 · Choose the one that fits best</p>
-        <div class="choice-grid">
-          <button type="button" class="choice sel">Whole-house windows<small>Most homes start here</small></button>
-          <button type="button" class="choice">A few windows<small>Room by room</small></button>
-          <button type="button" class="choice">Entry or patio door<small>Entry, sliding, French, bifold</small></button>
-          <button type="button" class="choice">Windows + doors<small>The full refresh</small></button>
-        </div>
-        <div class="booker-nav"><span></span><button type="button" class="btn" data-next>Continue <span class="arrow">→</span></button></div>
-      </div>
+<!-- Editorial stagger (Coates): real Signature job photos -->
+<section class="dark wrap">
+  <div class="stagger">
+    <figure class="st-1 unveil" data-parallax><img src="assets/img/d-waterfront-slider.jpg" alt="Sliding patio doors opening to a waterfront deck" loading="lazy"><figcaption>Sliding patio doors · Waterfront home</figcaption></figure>
+    <figure class="st-2 unveil" data-parallax><img src="assets/img/d-arched-window.jpg" alt="Arched replacement window framing evergreen trees" loading="lazy"><figcaption>Arched window replacement</figcaption></figure>
+    <figure class="st-3 unveil" data-parallax><img src="assets/img/d-installer-infinity.jpg" alt="Signature installer setting a black Infinity by Marvin window" loading="lazy"><figcaption>Infinity from Marvin® installation</figcaption></figure>
+    <blockquote class="st-quote rv">“Windows look great, we are really happy with our installers too, they picked up everything each day and were real craftsmen, they took pride in the work they were doing for us.”<span class="label" style="display:block;margin-top:22px;font-style:normal">Robert Horn · Google review</span></blockquote>
+  </div>
+</section>
 
-      <div class="bstep">
-        <h3>Choose a day and arrival window</h3>
-        <p class="hint">Step 2 of 3 · We arrive within a three-hour window</p>
-        <div class="days"></div>
-        <div class="windows3">
-          <button type="button" class="choice sel">8–11 AM</button>
-          <button type="button" class="choice">11 AM–2 PM</button>
-          <button type="button" class="choice">2–5 PM</button>
-        </div>
-        <div class="booker-nav"><button type="button" class="back" data-back>← Back</button><button type="button" class="btn" data-next>Continue <span class="arrow">→</span></button></div>
-      </div>
+<!-- WINDOWS -->
+<section class="light sec" id="windows">
+  <div class="wrap sec-head">
+    <div class="rv"><span class="label">Windows</span><h2 style="margin-top:20px">Replacement Windows for Seattle Area Homes</h2></div>
+    <p class="lead mute rv rv-d1">Rain, drafts and aging frames wear windows down. Compare materials and styles to find the right fit for your home and budget.</p>
+  </div>
+  <div class="tiles">
+    <a class="tile tile--lead rv" href="windows/fiberglass/"><img src="assets/img/d-black-frame-living.jpg" alt="Living room with black fiberglass windows overlooking the water" loading="lazy">
+      <div class="t-body"><span class="t-num">01</span><h3>Fiberglass Windows</h3><p>Infinity from Marvin windows with Ultrex fiberglass frames that resist rot, swelling and warping.</p><span class="t-link">View fiberglass windows</span></div></a>
+    <a class="tile rv rv-d1" href="https://www.signaturewindow.com/windows/wood/"><img src="assets/img/d-bay-window.jpg" alt="Warm wood bay window" loading="lazy">
+      <div class="t-body"><span class="t-num">02</span><h3>Wood Windows</h3><p>Warm, natural wood that suits traditional and historic homes where matching the original look matters.</p><span class="t-link">View wood windows</span></div></a>
+    <a class="tile rv rv-d2" href="https://www.signaturewindow.com/windows/wood-clad/"><img src="assets/img/d-double-hung.jpg" alt="Double-hung window with garden view" loading="lazy">
+      <div class="t-body"><span class="t-num">03</span><h3>Wood Clad Windows</h3><p>Real wood inside and an aluminum exterior that sheds rain and does not need painting.</p><span class="t-link">View wood clad windows</span></div></a>
+  </div>
+  <div class="tiles" style="margin-top:4px">
+    <a class="tile rv" href="https://www.signaturewindow.com/windows/specialty/"><img src="assets/img/d-picture-window-garden.jpg" alt="Oversized picture window set into dark siding" loading="lazy">
+      <div class="t-body"><span class="t-num">04</span><h3>Specialty Windows</h3><p>Bay, bow, oversized and custom shapes for openings that call for something different.</p><span class="t-link">View specialty windows</span></div></a>
+    <div class="tile tile--lead rv rv-d1" style="background:var(--ink-900)"><img src="assets/img/d-black-frame-kitchen.jpg" alt="Black fiberglass window over a kitchen sink" loading="lazy" style="opacity:.6">
+      <div class="t-body" style="max-width:520px"><span class="t-num">Infinity from Marvin®</span><h3 style="font-size:clamp(26px,2.4vw,36px)">Fiberglass Windows for Seattle Homes</h3><p style="max-height:none;opacity:1">Homeowners across the Seattle region are turning to fiberglass windows for their durability, clean design, and long-term value.</p><a class="t-link" href="windows/fiberglass/" style="color:#fff;text-decoration:none">View fiberglass windows</a></div></div>
+    <a class="tile rv rv-d2" href="https://www.signaturewindow.com/gallery/"><img src="assets/img/d-navy-siding-window.jpg" alt="White window in navy siding" loading="lazy">
+      <div class="t-body"><span class="t-num">Gallery</span><h3>view our gallery</h3><span class="t-link">View completed projects</span></div></a>
+  </div>
+</section>
 
-      <div class="bstep">
-        <h3>Where should we come?</h3>
-        <p class="hint">Step 3 of 3 · We'll text you a confirmation</p>
-        <div class="row2">
-          <label class="field">First name<input autocomplete="given-name"></label>
-          <label class="field">Last name<input autocomplete="family-name"></label>
-        </div>
-        <div class="row2">
-          <label class="field">Mobile phone<input type="tel" autocomplete="tel"></label>
-          <label class="field">Email<input type="email" autocomplete="email"></label>
-        </div>
-        <label class="field">Home address<input autocomplete="street-address"></label>
-        <div class="booker-nav"><button type="button" class="back" data-back>← Back</button><button type="submit" class="btn">Book My Consultation</button></div>
-        <p class="fine">Protected by spam filtering. By booking you agree to receive appointment texts. Msg &amp; data rates may apply.</p>
+<!-- DOORS: RW-style carousel -->
+<section class="light" id="doors" style="padding-bottom:var(--sec)">
+  <div class="wrap sec-head">
+    <div class="rv"><span class="label">Doors</span><h2 style="margin-top:20px">Entry and Patio Doors for Seattle Area Homes</h2></div>
+    <div class="rv rv-d1">
+      <p class="lead mute">A good door keeps weather out, feels secure and suits the house. Choose from entry, French and sliding patio options.</p>
+      <div class="car-ctrl" style="justify-content:flex-start;margin-top:26px">
+        <button data-car="prev" aria-label="Previous">←</button><button data-car="next" aria-label="Next">→</button>
+        <span class="car-progress"><i></i></span>
       </div>
+    </div>
+  </div>
+  <div class="car" id="doorCar">
+    <a class="tile" href="https://www.signaturewindow.com/doors/entry/"><img src="assets/img/d-craftsman-entry.jpg" alt="Craftsman home entry with new door" loading="lazy"><div class="t-body"><span class="t-num">01</span><h3>Entry Doors</h3><p>Compare styles and materials to improve the comfort, security and appearance of your front entrance.</p><span class="t-link">View entry doors</span></div></a>
+    <a class="tile" href="https://www.signaturewindow.com/doors/fiberglass/"><img src="assets/img/d-red-entry-door.jpg" alt="Red ProVia fiberglass entry door with glass inserts" loading="lazy"><div class="t-body"><span class="t-num">02</span><h3>Fiberglass Entry Doors</h3><p>Insulated ProVia doors that handle damp weather well and need little upkeep.</p><span class="t-link">View fiberglass doors</span></div></a>
+    <a class="tile" href="https://www.signaturewindow.com/doors/steel/"><img src="assets/img/entry-door-blue.jpg" alt="Navy entry door with sidelites" loading="lazy"><div class="t-body"><span class="t-num">03</span><h3>Steel Entry Doors</h3><p>Strong, secure ProVia steel doors with a range of styles and glass options.</p><span class="t-link">View steel doors</span></div></a>
+    <a class="tile" href="https://www.signaturewindow.com/doors/wood/"><img src="assets/img/entry-door-wood.jpg" alt="Wood entry door with glass panel" loading="lazy"><div class="t-body"><span class="t-num">04</span><h3>Wood Entry Doors</h3><p>A timeless choice for homeowners who want a warm, traditional front entrance.</p><span class="t-link">View wood doors</span></div></a>
+    <a class="tile" href="https://www.signaturewindow.com/doors/french/"><img src="assets/img/d-white-entry-door.jpg" alt="White glazed door" loading="lazy"><div class="t-body"><span class="t-num">05</span><h3>French Doors</h3><p>Classic glazed doors that bring in natural light and can be customized to your opening.</p><span class="t-link">View French doors</span></div></a>
+    <a class="tile" href="https://www.signaturewindow.com/doors/sliding-doors/"><img src="assets/img/d-black-slider-deck.jpg" alt="Black sliding patio door opening to a covered deck" loading="lazy"><div class="t-body"><span class="t-num">06</span><h3>Sliding Patio Doors</h3><p>Infinity from Marvin sliding doors with slim frames, wide views and easy access outdoors.</p><span class="t-link">View sliding doors</span></div></a>
+  </div>
+</section>
 
-      <div class="bstep done">
-        <div class="check">✓</div>
-        <h3>You're booked.</h3>
-        <p class="hint" style="margin-top:10px">Watch for a text confirming your appointment. A member of our family will call to say hello before your visit.</p>
-      </div>
+<!-- SPECIAL OFFERS: 50/50 split -->
+<section class="split dark" id="offers">
+  <div class="media" data-parallax><img src="assets/img/d-craftsman-blue-door.jpg" alt="Craftsman home in Seattle after window and door replacement" loading="lazy"></div>
+  <div class="copy rv">
+    <span class="label">Special Offers</span>
+    <h2>Save on Your Project Today</h2>
+    <p class="mute">The bank doesn’t have to be broken when installing new windows or doors. Our team offers a variety of special offers and seasonal discounts for our work. Look at our special offers page to see what is currently offered!</p>
+    <div class="offer">
+      <div class="o-top"><span>December Special</span><span>Expires 12/31/2026</span></div>
+      <div class="o-big">Up to 20% Off Entire Order</div>
+      <p class="o-sub">Plus Flexible Payment Options</p>
+      <a class="btn" href="#consult">Redeem Offer</a>
+      <div class="o-foot"><span>2 Windows or 1 Door Minimum</span><a href="https://www.signaturewindow.com/specials/" style="color:#e0a06e">View All Offers</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS: before/after + mosaic of Drive job photos -->
+<section class="night sec" id="projects">
+  <div class="wrap sec-head">
+    <div class="rv"><span class="label">Case Studies</span><h2 style="margin-top:20px">View customers we’ve helped in your neighborhood</h2></div>
+    <div class="rv rv-d1"><p class="lead mute">Whole-House Window Replacement in Shoreline WA</p><a class="txt-link" href="https://www.signaturewindow.com/case-studies/" style="color:#fff">View completed projects</a></div>
+  </div>
+  <div class="wrap">
+    <div class="ba-slider rv" id="ba">
+      <img class="ba-after" src="assets/img/shoreline-after-living.jpg" alt="After: living room with black Infinity fiberglass windows, Shoreline WA">
+      <img class="ba-before" src="assets/img/shoreline-before-living.jpg" alt="Before: original living room windows, Shoreline WA">
+      <span class="ba-tag" style="left:18px">Before</span><span class="ba-tag" style="right:18px">After</span>
+      <span class="ba-handle"></span>
+    </div>
+    <div class="ba-tabs" id="baTabs">
+      <button class="on" data-k="living">Living room</button><button data-k="exterior">Exterior</button><button data-k="bedroom">Bedroom</button><button data-k="deck">Deck</button><button data-k="bath">Bath</button>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:clamp(70px,8vw,120px)">
+    <div class="mosaic">
+      <figure class="m-a rv"><img src="assets/img/d-crew-trucks.jpg" alt="Signature crew trucks at a whole-house job" loading="lazy"><figcaption>On the job</figcaption></figure>
+      <figure class="m-b rv rv-d1"><img src="assets/img/d-black-frame-kitchen.jpg" alt="Black-frame kitchen window" loading="lazy"><figcaption>Kitchen window</figcaption></figure>
+      <figure class="m-d rv"><img src="assets/img/d-installer-protected.jpg" alt="Installer working with furniture protected by plastic" loading="lazy"></figure>
+      <figure class="m-e rv rv-d1"><img src="assets/img/d-waterfront-slider-2.jpg" alt="Sliding doors to a water view" loading="lazy"><figcaption>Sliding patio doors</figcaption></figure>
+      <figure class="m-c rv"><img src="assets/img/d-installers-ladders.jpg" alt="Installers on ladders replacing a gable window" loading="lazy"><figcaption>Installation</figcaption></figure>
+      <figure class="m-f rv rv-d1"><img src="assets/img/d-red-entry-door.jpg" alt="Red entry door" loading="lazy"><figcaption>Entry door</figcaption></figure>
+      <figure class="m-g rv rv-d2"><img src="assets/img/d-marvin-stairs.jpg" alt="Stairwell with tall windows" loading="lazy"></figure>
+      <figure class="m-h rv"><img src="assets/img/d-craftsman-blue-door.jpg" alt="Craftsman home exterior" loading="lazy"><figcaption>Whole-house</figcaption></figure>
+    </div>
+    <div style="margin-top:40px;display:flex;gap:30px;flex-wrap:wrap"><a class="txt-link" href="https://www.signaturewindow.com/gallery/" style="color:#fff">view our gallery</a><a class="txt-link" href="https://www.signaturewindow.com/testimonials/" style="color:#fff">Read Our Reviews</a></div>
+  </div>
+</section>
+
+<!-- OWNERS (Needham): family, second generation -->
+<section class="night owners sec">
+  <div class="owners-bg"><img src="assets/img/d-crew-trucks.jpg" alt=""></div>
+  <div class="wrap owners-grid">
+    <div class="owners-photo rv">
+      <img src="assets/img/owners-film.jpg" alt="Owners Brent Lucas and Danny Lismore in the Signature showroom" loading="lazy">
+      <a class="play" href="#film" data-film><i>▶</i>Watch our story</a>
+    </div>
+    <div class="rv rv-d1">
+      <span class="label">About Signature Window &amp; Door Replacement</span>
+      <blockquote style="margin-top:24px">With owners Brent Lucas and Danny Lismore at the helm, Signature Window &amp; Door Replacement is in great hands. Our second-generation owners work hard to make the company the area’s premier home door and home window replacement business.</blockquote>
+      <div class="who">Brent Lucas &amp; Danny Lismore<small>Owners</small></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="btn" href="https://www.signaturewindow.com/about/">About Us</a><a class="btn btn--line" href="tel:+12538877792">253-887-7792</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="light sec" id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <div class="rv"><span class="label">Our Reviews</span><h2 style="margin-top:20px">See What Your Neighbors Are Saying</h2></div>
+      <div class="rating rv rv-d1"><span class="num">4.9</span><div><span class="stars">★★★★★</span><br><small class="mute">Signature Window &amp; Door Replacement · Google</small><br><a class="txt-link" href="https://www.signaturewindow.com/testimonials/" style="margin-top:12px">Read More Reviews</a></div></div>
+    </div>
+    <div class="rev-track">
+      <figure class="rev rv"><blockquote>“I cannot praise Signature highly enough. We hired them in 2012 to replace all of our windows and two sliding doors - the work was excellent and we love our Simonton windows. We just hired them again to rebuild our two-story entryway and install a Perva door and new windows. From the very thorough conversations with our salesperson, Vitaliy, to the scheduling with the office staff, to the actual installation - everything is as professional and high quality as you can find. We gathered quotes from three other companies but none of them went to any effort to truly lay out how the job would be accomplished. Photos show the old &amp; new interior side, and the new exterior. Still needs painting but we&#x27;re so happy!”</blockquote><figcaption class="who">rachel mf<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“After an extensive vetting process and comparing multiple options, I confidently chose Signature Windows &amp; Doors for my home, and they absolutely delivered. The Marvin brand windows they installed are beautiful and of incredibly high quality—the craftsmanship speaks for itself. Beyond the great product, the installation process was truly exceptional. The crew was professional, precise, and made the entire project seamless from start to finish. I highly recommend them to anyone looking for top-tier windows and flawless execution. I had a fantastic experience with Signature Windows &amp; Doors.”</blockquote><figcaption class="who">G Zenkin<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“We called our project &quot;The Window From Hell.&quot; It was a HUGE trapezoid window up high in a 2-story living room, and it needed to be replaced after its seal failed. I got bids, and was the most impressed with Danny L at Signature Windows. We had a tight deadline because the home was going on the market and access to the window, especially in the rain, was really challenging. Meeting the deadline, and the safety of the installers, were non-negotiable. Danny came out the very next day to measure the Window From Hell and, not only did he give me the best price, but his company was the only one that had all the scaffolding equipment readily available at no extra charge. The window arrived sooner than expected, and installation was quickly scheduled to meet the deadline. Then we hit a snag: some epic rain made the cedar roof too slippery for safe conditions. Brent and his crew of expert (and very brave) installers rigged up a safe way to haul this brand-new Mother of ALL Windows up to the second floor and install it using very long ladders, secure scaffolding, and harnesses. I think we had 4 or 5 installers for this job. It took all day to get the old Window From Hell out and the new Mother of All Windows installed. But what a job! Perfect caulk lines, perfect cleaning of the glass, perfect clean-up of the job site, indoors and out. Job done ON TIME, SAFELY, and at an excellent price. If Signature can handle my Window From Hell, I am very confident they can install ordinary double-hung windows that exceed your expectations for quality, price, timeliness, and workmanship. I highly recommend Signature Windows.”</blockquote><figcaption class="who">Michele V<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“I highly recommend Signature. Windows look great, we are really happy with our installers too, they picked up everything each day and were real craftsmen, they took pride in the work they were doing for us.”</blockquote><figcaption class="who">Robert Horn<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“Signature windows was wonderful to work with from the sale through the installation.”</blockquote><figcaption class="who">Leanne Bough<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“Everything from the initial consultation, regular updates on my order and installation was wonderful. The most recent installation was the third time I&#x27;ve had Signature replace old windows and I&#x27;ve been so pleased every time. They took the time to explain which windows needed replacement and provided options without any sales pressure. It&#x27;s so nice to work with a company that believes in great customer service and offers quality products.”</blockquote><figcaption class="who">Dana B<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“We have chosen to work with Danny and his team at Signature Window &amp; Door twice now. We love the quality of the windows and the help they provide in the design process all the way to the finished installation. We put in a 15&#x27; folding door at our last home. It was a showstopper! Highly recommend them to bring your home back to life with beautiful windows that are built to last!”</blockquote><figcaption class="who">Amy Dahlin<small>Google review</small></figcaption></figure>
+      <figure class="rev rv"><blockquote>“We bought a house that needed all new windows &amp; sliding glass doors replaced. So we did our research and visited window replacement companies to see &amp; touch different window &amp; screen types. We decided to work with Signature Window primarily based on customer service as we received during the research &amp; planning process with Office personnel (friendly, helpful, responsive) &amp; Sales team (product knowledge, design assistance, open &amp; honest). 1st Project (Aug 24) - 8 windows &amp; 1 Sliding Door 2nd Project (Feb 25) - 1 ceiling to floor large window &amp; 2 windows Product of windows &amp; door was excellent - we are extremely happy. The customer service experience was superb. We worked with Sales Rep, Scheduler, Window Measuring Rep &amp; Installers - all were friendly, open &amp; honest, communicative, assisted with design &amp; product knowledgeable. Installers did an awesome job with project cleanliness &amp; kept busy all day long. We are extremely satisfied with our overall experience with window replacement with Signature Windows 🥰”</blockquote><figcaption class="who">Pam Moser<small>Google review</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="dark sec wrap" id="area">
+  <div class="sec-head" style="margin-bottom:0">
+    <div class="rv"><span class="label">Proudly Serving</span><h2 style="margin-top:20px">The Greater Seattle area</h2></div>
+    <p class="lead mute rv rv-d1">Providing dedicated service to the Greater Seattle Area since 1999</p>
+  </div>
+  <div class="towns rv">
+    <a href="https://www.signaturewindow.com/service-area/auburn-wa/">Auburn</a>
+    <a href="https://www.signaturewindow.com/service-area/bellevue-wa/">Bellevue</a>
+    <a href="https://www.signaturewindow.com/service-area/black-diamond-wa/">Black Diamond</a>
+    <a href="https://www.signaturewindow.com/service-area/bonney-lake-wa/">Bonney Lake</a>
+    <a href="https://www.signaturewindow.com/service-area/bothell-wa/">Bothell</a>
+    <a href="https://www.signaturewindow.com/service-area/">Bremerton</a>
+    <a href="https://www.signaturewindow.com/service-area/">Buckley</a>
+    <a href="https://www.signaturewindow.com/service-area/broadview-wa/">Broadview</a>
+    <a href="https://www.signaturewindow.com/service-area/briarcrest-wa/">Briarcrest</a>
+    <a href="https://www.signaturewindow.com/service-area/ballard-wa/">Ballard</a>
+    <a href="https://www.signaturewindow.com/service-area/burien-wa/">Burien</a>
+    <a href="https://www.signaturewindow.com/service-area/crown-hill-wa/">Crown Hill</a>
+    <a href="https://www.signaturewindow.com/service-area/">Carnation</a>
+    <a href="https://www.signaturewindow.com/service-area/">Covington</a>
+    <a href="https://www.signaturewindow.com/service-area/">Des Moines</a>
+    <a href="https://www.signaturewindow.com/service-area/">Echo Lake</a>
+    <a href="https://www.signaturewindow.com/service-area/">Edgewood</a>
+    <a href="https://www.signaturewindow.com/service-area/edmonds-wa/">Edmonds</a>
+    <a href="https://www.signaturewindow.com/service-area/">Enumclaw</a>
+    <a href="https://www.signaturewindow.com/service-area/everett-wa/">Everett</a>
+    <a href="https://www.signaturewindow.com/service-area/">Fall City</a>
+    <a href="https://www.signaturewindow.com/service-area/federal-way-wa/">Federal Way</a>
+    <a href="https://www.signaturewindow.com/service-area/">Fircrest</a>
+    <a href="https://www.signaturewindow.com/service-area/green-lake-wa/">Green Lake</a>
+    <a href="https://www.signaturewindow.com/service-area/gig-harbor-wa/">Gig Harbor</a>
+    <a href="https://www.signaturewindow.com/service-area/">Graham</a>
+    <a href="https://www.signaturewindow.com/service-area/hunts-point-wa/">Hunts Point</a>
+    <a href="https://www.signaturewindow.com/service-area/issaquah-wa/">Issaquah</a>
+    <a href="https://www.signaturewindow.com/service-area/kenmore-wa/">Kenmore</a>
+    <a href="https://www.signaturewindow.com/service-area/kent-wa/">Kent</a>
+    <a href="https://www.signaturewindow.com/service-area/kirkland-wa/">Kirkland</a>
+    <a href="https://www.signaturewindow.com/service-area/klahanie-wa/">Klahanie</a>
+    <a href="https://www.signaturewindow.com/service-area/">Lake Tapps</a>
+    <a href="https://www.signaturewindow.com/service-area/lake-city-wa/">Lake City</a>
+    <a href="https://www.signaturewindow.com/service-area/laurelhurst-wa/">Laurelhurst</a>
+    <a href="https://www.signaturewindow.com/service-area/lakewood-wa/">Lakewood</a>
+    <a href="https://www.signaturewindow.com/service-area/">Lynnwood</a>
+    <a href="https://www.signaturewindow.com/service-area/maple-valley-wa/">Maple Valley</a>
+    <a href="https://www.signaturewindow.com/service-area/medina-wa/">Medina</a>
+    <a href="https://www.signaturewindow.com/service-area/mercer-island-wa/">Mercer Island</a>
+    <a href="https://www.signaturewindow.com/service-area/">Mountlake Terrace</a>
+    <a href="https://www.signaturewindow.com/service-area/">Mukilteo</a>
+    <a href="https://www.signaturewindow.com/service-area/magnolia-wa/">Magnolia</a>
+    <a href="https://www.signaturewindow.com/service-area/newcastle-wa/">Newcastle</a>
+    <a href="https://www.signaturewindow.com/service-area/">North Bend</a>
+    <a href="https://www.signaturewindow.com/service-area/olympia-wa/">Olympia</a>
+    <a href="https://www.signaturewindow.com/service-area/">Port Orchard</a>
+    <a href="https://www.signaturewindow.com/service-area/phinney-ridge-wa/">Phinney Ridge</a>
+    <a href="https://www.signaturewindow.com/service-area/puyallup-wa/">Puyallup</a>
+    <a href="https://www.signaturewindow.com/service-area/ravenna-wa/">Ravenna</a>
+    <a href="https://www.signaturewindow.com/service-area/">Ravensdale</a>
+    <a href="https://www.signaturewindow.com/service-area/redmond-wa/">Redmond</a>
+    <a href="https://www.signaturewindow.com/service-area/renton-wa/">Renton</a>
+    <a href="https://www.signaturewindow.com/service-area/">Richmond</a>
+    <a href="https://www.signaturewindow.com/service-area/richmond-beach-wa/">Richmond Beach</a>
+    <a href="https://www.signaturewindow.com/service-area/ridgecrest-wa/">Ridgecrest</a>
+    <a href="https://www.signaturewindow.com/service-area/sammamish-wa/">Sammamish</a>
+    <a href="https://www.signaturewindow.com/service-area/">Seatac</a>
+    <a href="https://www.signaturewindow.com/service-area/seattle-wa/">Seattle</a>
+    <a href="https://www.signaturewindow.com/service-area/shoreline-wa/">Shoreline</a>
+    <a href="https://www.signaturewindow.com/service-area/">Snohomish</a>
+    <a href="https://www.signaturewindow.com/service-area/snoqualmie-wa/">Snoqualmie</a>
+    <a href="https://www.signaturewindow.com/service-area/">Sumner</a>
+    <a href="https://www.signaturewindow.com/service-area/tacoma-wa/">Tacoma</a>
+    <a href="https://www.signaturewindow.com/service-area/view-ridge-wa/">View Ridge</a>
+    <a href="https://www.signaturewindow.com/service-area/university-place-wa/">University Place</a>
+    <a href="https://www.signaturewindow.com/service-area/woodinville-wa/">Woodinville</a>
+    <a href="https://www.signaturewindow.com/service-area/queen-anne-wa/">Queen Anne</a>
+  </div>
+</section>
+
+<!-- CONSULTATION FORM -->
+<section class="split light" id="consult">
+  <div class="media"><img src="assets/img/consultation.jpg" alt="Signature consultant reviewing options with homeowners" loading="lazy"></div>
+  <div class="copy rv">
+    <span class="label">Schedule a Consultation</span>
+    <h2>Request A Free Consultation</h2>
+    <form class="form-grid" onsubmit="event.preventDefault();this.innerHTML='<p class=lead>Thank you. Our office will contact you shortly.</p>'">
+      <div class="fld"><label for="fn">First Name *</label><input id="fn" required autocomplete="given-name"></div>
+      <div class="fld"><label for="ln">Last Name *</label><input id="ln" required autocomplete="family-name"></div>
+      <div class="fld"><label for="em">Email *</label><input id="em" type="email" required autocomplete="email"></div>
+      <div class="fld"><label for="ph">Phone *</label><input id="ph" type="tel" required autocomplete="tel"></div>
+      <div class="fld"><label for="zp">Zip/postal *</label><input id="zp" required autocomplete="postal-code"></div>
+      <fieldset class="fld full" style="border:0;padding:0;margin:0"><legend style="margin-bottom:12px">Service Needed</legend>
+        <div class="chips"><label><input type="radio" name="svc" checked><span>Windows</span></label><label><input type="radio" name="svc"><span>Doors</span></label><label><input type="radio" name="svc"><span>Modified Openings</span></label></div>
+      </fieldset>
+      <label class="check full"><input type="checkbox"> Yes, sign me up for emails!</label>
+      <p class="consent full" style="grid-column:1/-1">I agree to be contacted by call, text or email about my project. Consent is not a condition of purchase. Message/data rates may apply and messaging frequency may vary. See <a href="https://www.signaturewindow.com/privacy-policy">Privacy Policy</a>.</p>
+      <div class="full" style="grid-column:1/-1"><button class="btn" type="submit">Submit</button></div>
     </form>
   </div>
 </section>
 
-<!-- Monthly promotion (swapped monthly from the specials doc) -->
-<section class="section" id="promo" style="padding-bottom:0">
-  <div class="promo-band reveal">
-    <span class="ring" style="width:500px;height:500px;right:-120px;top:-180px"></span>
-    <div>
-      <span class="eyebrow" style="color:#fff">December special</span>
-      <h2 style="margin-top:18px">Up to 20% off your entire order.</h2>
-      <p class="fine-print">Minimum 2 windows or 1 door. Pairs with flexible financing through Service Finance, on approved credit. Mention the offer when you book.</p>
-    </div>
-    <div style="justify-self:end"><a class="btn" href="#book">Claim This Offer <span class="arrow">→</span></a></div>
+<footer class="footer night">
+  <a class="f-logo" href="./"><img src="assets/img/logo.png" alt="Signature Window &amp; Door Replacement"></a>
+  <div class="f-cols">
+    <div><h5>Services</h5><ul><li><a href="https://www.signaturewindow.com/windows/">Windows</a></li><li><a href="https://www.signaturewindow.com/doors/">Doors</a></li></ul></div>
+    <div><h5>Our Company</h5><ul><li><a href="https://www.signaturewindow.com/about/">About Us</a></li><li><a href="https://www.signaturewindow.com/about/">Our Team</a></li><li><a href="https://www.signaturewindow.com/careers/">Careers</a></li><li><a href="https://www.signaturewindow.com/specials/">Coupons</a></li><li><a href="https://www.signaturewindow.com/blog/">Blog</a></li><li><a href="#consult">Contact Us</a></li></ul></div>
+    <div><h5>Office Location</h5><p>22613 68th Avenue S Kent, WA 98032</p><p>Phone: <a href="tel:+12538877792">253-887-7792</a></p><p style="font-size:13px">LIC# SIGNAWD854P2 UBI # 601-994-795</p></div>
+    <div><h5>Hours</h5><p>Monday - Friday<br>8AM – 5PM</p><a class="btn" href="#consult" style="margin-top:10px">Schedule Free Consultation</a></div>
   </div>
-</section>
-
-<!-- Service area -->
-<section class="section wrap">
-  <div class="areas-grid">
-    <div class="reveal">
-      <span class="eyebrow">Where we work</span>
-      <h2 style="margin:20px 0 24px">From craftsman bungalows to lakeside homes.</h2>
-      <p class="lede">We specialize in the single-family homes of North Seattle and the Eastside, from 1910s craftsmen to modern builds on the water.</p>
-      <div class="area-list">
-        <a href="https://www.signaturewindow.com/service-area/seattle-wa/">Seattle</a><a href="https://www.signaturewindow.com/service-area/bellevue-wa/">Bellevue</a><a href="https://www.signaturewindow.com/service-area/kirkland-wa/">Kirkland</a><a href="https://www.signaturewindow.com/service-area/mercer-island-wa/">Mercer Island</a><a href="https://www.signaturewindow.com/service-area/issaquah-wa/">Issaquah</a><a href="https://www.signaturewindow.com/service-area/redmond-wa/">Redmond</a><a href="https://www.signaturewindow.com/service-area/sammamish-wa/">Sammamish</a><a href="https://www.signaturewindow.com/service-area/shoreline-wa/">Shoreline</a><a href="https://www.signaturewindow.com/service-area/bothell-wa/">Bothell</a><a href="https://www.signaturewindow.com/service-area/edmonds-wa/">Edmonds</a>
-      </div>
-    </div>
-    <div class="map reveal reveal-d1">
-      <svg viewBox="0 0 600 520" role="img" aria-label="Service area map">
-        <rect width="600" height="520" fill="#f3ede3"/>
-        <path d="M0 0 H150 C170 80 120 140 160 210 C190 270 140 330 170 400 C190 450 150 500 160 520 H0Z" fill="#c9d6de"/>
-        <path d="M300 120 C320 160 300 220 320 280 C335 330 310 380 325 430 C335 460 320 490 330 520 H350 C340 470 360 420 345 360 C335 300 355 230 335 170 C325 140 320 125 300 120Z" fill="#c9d6de"/>
-        <ellipse cx="338" cy="330" rx="18" ry="36" fill="#f3ede3"/>
-        <path d="M430 300 C460 320 470 360 455 400 C445 420 430 410 432 380 C434 350 420 320 430 300Z" fill="#c9d6de"/>
-        <g font-family="Manrope" font-size="14" font-weight="700" fill="#13305a">
-          <circle cx="240" cy="150" r="8" fill="#e8752a"/><text x="256" y="155">North Seattle</text>
-          <circle cx="235" cy="260" r="6" fill="#13305a"/><text x="160" y="290">Seattle</text>
-          <circle cx="400" cy="180" r="8" fill="#e8752a"/><text x="414" y="185">Kirkland</text>
-          <circle cx="395" cy="290" r="8" fill="#e8752a"/><text x="409" y="275">Bellevue</text>
-          <circle cx="338" cy="330" r="7" fill="#e8752a"/><text x="250" y="360">Mercer Island</text>
-          <circle cx="500" cy="380" r="8" fill="#e8752a"/><text x="472" y="410">Issaquah</text>
-          <circle cx="490" cy="200" r="6" fill="#13305a"/><text x="504" y="205">Redmond</text>
-          <circle cx="260" cy="70" r="6" fill="#13305a"/><text x="274" y="75">Shoreline</text>
-        </g>
-        <circle cx="240" cy="150" r="22" fill="none" stroke="#e8752a" stroke-opacity=".4"><animate attributeName="r" from="10" to="34" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".6" to="0" dur="2.4s" repeatCount="indefinite"/></circle>
-        <circle cx="395" cy="290" r="22" fill="none" stroke="#e8752a" stroke-opacity=".4"><animate attributeName="r" from="10" to="34" dur="2.4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".6" to="0" dur="2.4s" begin=".8s" repeatCount="indefinite"/></circle>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ (also feeds the tawk.to chatbot's knowledge base) -->
-<section class="section wrap" style="padding-top:0">
-  <div style="text-align:center;margin-bottom:40px" class="reveal"><span class="eyebrow">Good questions</span><h2 style="margin-top:18px">Before you book</h2></div>
-  <div class="faq reveal">
-    <details open><summary>Why do you recommend fiberglass over vinyl?</summary><p>Vinyl is a fine budget option, and we'll always give you an honest comparison. For most Northwest homes, though, fiberglass holds its shape better through temperature swings, keeps a slimmer frame, and holds its finish longer. That's why Infinity by Marvin fiberglass is our flagship.</p></details>
-    <details><summary>What does your warranty cover?</summary><p>Every project is backed by a Limited Lifetime Product Warranty and a Lifetime Installation Warranty. If something isn't right, you call our office and we come back out to make it right.</p></details>
-    <details><summary>Do you offer financing?</summary><p>Yes. Financing is available through Service Finance, on approved credit. Your consultant can walk you through current options.</p></details>
-    <details><summary>Do you repair windows or replace glass only?</summary><p>We focus on full-frame replacement of windows and exterior doors for single-family homes. We don't do repairs, glass-only work, commercial projects or new construction, and we don't install windows bought elsewhere.</p></details>
-    <details><summary>How long does installation take?</summary><p>It depends on the number of openings. Our recent whole-house project in Shoreline took five days. We'll give you a clear schedule before work begins.</p></details>
-  </div>
-</section>
-
-<footer class="footer on-dark">
-  <div class="footer-cta">
-    <h2>Let's make your home <em class="accent">feel like home.</em></h2>
-    <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#book">Book a Consultation <span class="arrow">→</span></a><a class="btn btn--ghost" href="tel:+12538877792">(253) 887-7792</a></div>
-  </div>
-  <div class="footer-grid">
-    <div>
-      <a class="logo" href="index.html"><img class="logo-img" src="assets/img/logo.png" alt="Signature Window &amp; Door Replacement" width="337" height="90"></a>
-      <p style="max-width:34ch;font-size:15px">Second-generation, family-run window and door replacement serving North Seattle and the Eastside since 1999.</p>
-      <p style="font-size:14px">Office in Kent, WA · <a href="tel:+12538877792">(253) 887-7792</a><br>Mon–Fri, 8 AM–5 PM · Online booking open 24/7<br>4.9★ · 620+ reviews · A+ BBB since 2000</p>
-    </div>
-    <div><h5>Windows</h5><ul><li><a href="windows/fiberglass/">Fiberglass Windows</a></li><li><a href="https://www.signaturewindow.com/windows/">Whole-House Replacement</a></li><li><a href="https://www.signaturewindow.com/windows/specialty/">Hopper Windows</a></li><li><a href="https://www.signaturewindow.com/windows/wood/">Wood vs. Fiberglass</a></li><li><a href="#">Vinyl vs. Fiberglass</a></li></ul></div>
-    <div><h5>Doors</h5><ul><li><a href="https://www.signaturewindow.com/doors/entry/">Entry Doors</a></li><li><a href="https://www.signaturewindow.com/doors/sliding-doors/">Sliding Patio Doors</a></li><li><a href="https://www.signaturewindow.com/doors/french/">French Doors</a></li><li><a href="https://www.signaturewindow.com/doors/">Bifold Doors</a></li><li><a href="https://www.signaturewindow.com/doors/">Garage Fire Doors</a></li></ul></div>
-    <div><h5>Company</h5><ul><li><a href="https://www.signaturewindow.com/about/">About Us</a></li><li><a href="https://www.signaturewindow.com/about/">Our Team</a></li><li><a href="https://www.signaturewindow.com/testimonials/">Reviews</a></li><li><a href="https://www.signaturewindow.com/gallery/">Gallery</a></li><li><a href="https://www.signaturewindow.com/specials/">Promotions</a></li><li><a href="#">Blog</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><span>© 2026 Signature Window &amp; Door. All rights reserved.</span><span>Infinity by Marvin dealer · ProVia doors · Financing through Service Finance</span></div>
+  <p class="f-legal">Disclaimer | <a href="https://www.signaturewindow.com/privacy-policy">Privacy Policy</a><br>The information on this website is for informational purposes only; it is deemed accurate but not guaranteed. It does not constitute professional advice. All information is subject to change at any time without notice. Contact us for complete details.</p>
 </footer>
 
-<!-- Brand film modal -->
+<button class="chat" aria-label="Chat">Chat</button>
+<div class="mbar"><a href="tel:+12538877792">Call</a><a class="p" href="#consult">Schedule</a></div>
+
 <div class="film-modal" id="film" hidden>
   <button class="film-close" aria-label="Close video">×</button>
-  <video controls preload="none" poster="assets/img/hero-poster.jpg"><source src="assets/video/signature-film.mp4" type="video/mp4"></video>
+  <video controls preload="none" poster="assets/img/owners-film.jpg"><source src="assets/video/signature-film.mp4" type="video/mp4"></video>
 </div>
-
-<!-- Chat (tawk.to in production) + mobile action bar -->
-<div class="float-actions">
-  <div class="chat-panel">
-    <header>Signature Window &amp; Door<small>Usually replies in a few minutes</small></header>
-    <div class="chat-body">
-      <div class="msg">Hi! I can answer questions about our windows, doors and process, or help you book a consultation. What can I help with?</div>
-      <div class="quick"><button>Why fiberglass?</button><button>Book a time</button><button>Financing</button><button>Warranty</button></div>
-    </div>
-  </div>
-  <button class="chat-bubble" aria-label="Chat with us">💬</button>
-</div>
-<div class="mobile-bar"><a href="tel:+12538877792">Call</a><a class="primary" href="#book">Book Online</a></div>
 
 <script src="assets/js/main.js"></script>
 </body>
