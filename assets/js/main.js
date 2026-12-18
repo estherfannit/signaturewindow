@@ -3,6 +3,38 @@
    scroll effect, Popup for the full-screen menu, Entrance Animations, Motion
    Effects, Carousel widget, Before/After via a small HTML widget, Video
    lightbox), so the production build needs no custom plugin. */
+/* Stacked sections. A sticky section can't be scrolled to by its own id,
+   so each id moves to a plain marker placed just before its section. */
+(function () {
+  const secs = [...document.querySelectorAll("main > section")];
+  secs.forEach((sec) => {
+    if (!sec.id) return;
+    const m = document.createElement("span");
+    m.className = "anchor"; m.id = sec.id; sec.id = "";
+    sec.before(m);
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const shades = secs.map((sec) => { const d = document.createElement("i"); d.className = "stack-shade"; d.setAttribute("aria-hidden", "true"); sec.appendChild(d); return d; });
+  const tops = () => secs.forEach((sec) => { sec.style.top = Math.min(0, innerHeight - sec.offsetHeight) + "px"; });
+  let ticking = false;
+  const shade = () => {
+    ticking = false;
+    for (let i = 0; i < secs.length - 1; i++) {
+      const t = secs[i + 1].getBoundingClientRect().top;
+      const k = t >= innerHeight ? 0 : Math.min(1, (innerHeight - t) / innerHeight);
+      const o = (k * 0.6).toFixed(3);
+      if (shades[i].style.opacity !== o) shades[i].style.opacity = o;
+    }
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(shade); } };
+  tops(); shade();
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", () => { tops(); req(); });
+  addEventListener("load", () => { tops(); req(); });
+  /* sections whose height changes (images loading, FAQ answers opening) */
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { tops(); req(); }); secs.forEach((x) => ro.observe(x)); }
+})();
+
 (function () {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -25,6 +57,7 @@
 
   const burger = $(".burger");
   burger && burger.addEventListener("click", () => {
+    const mi = $(".menu-side img[data-src]"); if (mi) { mi.src = mi.dataset.src; mi.removeAttribute("data-src"); }
     const open = document.body.classList.toggle("menu-open");
     burger.setAttribute("aria-expanded", open);
   });
@@ -95,9 +128,9 @@
     ba.addEventListener("pointerup", () => (drag = false));
     $$("#baTabs button").forEach((b) => b.addEventListener("click", () => {
       $$("#baTabs button").forEach((x) => x.classList.toggle("on", x === b));
-      const root = after.getAttribute("src").replace(/shoreline-after-[a-z]+\.jpg$/, "");
-      after.src = `${root}shoreline-after-${b.dataset.k}.jpg`;
-      before.src = `${root}shoreline-before-${b.dataset.k}.jpg`;
+      const root = after.getAttribute("src").replace(/shoreline-after-[a-z]+\.webp$/, "");
+      after.src = `${root}shoreline-after-${b.dataset.k}.webp`;
+      before.src = `${root}shoreline-before-${b.dataset.k}.webp`;
     }));
   }
 
@@ -111,13 +144,17 @@
     addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
   }
 
-  /* Interior page: in-page section nav highlights as you read */
+  /* Interior page: in-page section nav highlights as you read
+     (reads the plain anchor markers, which never stick) */
   const links = $$(".toc a");
   if (links.length) {
-    const so = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    links.forEach((a) => { const t = $(a.getAttribute("href")); t && so.observe(t); });
+    const marks = links.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+    const onToc = () => {
+      let cur = marks[0];
+      marks.forEach((m) => { if (m.getBoundingClientRect().top < innerHeight * 0.45) cur = m; });
+      links.forEach((a) => a.classList.toggle("on", !!cur && a.getAttribute("href") === "#" + cur.id));
+    };
+    addEventListener("scroll", onToc, { passive: true }); onToc();
   }
 })();
 
@@ -135,7 +172,6 @@
   if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cards = [...sec.querySelectorAll(".dolly-card")], bar = sec.querySelector(".dolly-bar i");
   const n = cards.length, GAP = 900, FAR = 2600, NEAR = 520;
-  cards.forEach((c) => { const i = c.querySelector("img"); if (i) i.loading = "eager"; });
   let ticking = false;
   const draw = () => {
     ticking = false;
@@ -164,4 +200,24 @@
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); draw();
+})();
+
+/* Background videos start only after the page has loaded (the poster shows
+   until then), in a lighter 540p file on phones, and only when on screen. */
+(function () {
+  const vids = [...document.querySelectorAll("video[data-src]")];
+  if (!vids.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (still) return;
+  const start = (v) => {
+    if (v.dataset.on) return; v.dataset.on = "1";
+    v.src = innerWidth <= 820 && v.dataset.srcSm ? v.dataset.srcSm : v.dataset.src;
+    v.play().catch(() => {});
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) start(e.target); else if (e.target.dataset.on) e.target.pause();
+    if (e.isIntersecting && e.target.paused && e.target.dataset.on) e.target.play().catch(() => {});
+  }), { rootMargin: "200px 0px" });
+  const go = () => vids.forEach((v) => io.observe(v));
+  if (document.readyState === "complete") go(); else addEventListener("load", go);
 })();

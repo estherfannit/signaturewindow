@@ -1,8 +1,34 @@
-# Signature Window & Door: website design concept, v2.4
+# Signature Window & Door: website design concept, v2.5
 
 A clickable concept for the redesign. Open `index.html` (homepage) and `windows/fiberglass/index.html` (Fiberglass Windows, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
 v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [Coates Design](https://coatesdesign.com/), [Needham Construction](https://www.needhamconstruction.net/) and [RW Anderson Homes](https://rwandersonhomes.com/).
+
+## v2.5: stacked sections, 3-photo dolly, SEO and speed pass
+
+- **Stacked scrolling:** each section stays pinned while the next slides up over it, and the one underneath darkens slightly as it's covered. Tall sections scroll all the way through before they pin, so no content is skipped. Visitors with "reduce motion" on get a normal scroll.
+  - **For the Elementor build:** set each section (container) to Motion Effects → Sticky: Top, offset 0, and give the containers a rising z-index. The darkening is optional (a small HTML widget script, `stack` block at the top of `assets/js/main.js`).
+- **Dolly gallery:** now three photos (waterfront slider, arched window, installer with Infinity window).
+- **Special-offer bar:** removed from both pages.
+- **Speed:**
+  - Fonts are self-hosted (no Google Fonts request).
+  - Photos are WebP with a smaller 800px version for phones.
+  - The pages load a minified stylesheet, `assets/css/styles.min.css`. **Regenerate it after editing `styles.css`.**
+  - Background videos start only after the page has loaded and pause off screen. Phones get a lighter 540p file.
+  - `vercel.json` sets cache headers.
+- **SEO and best practice:**
+  - Canonical URLs point to the live pages.
+  - The live site's schema is carried over: Organization on both pages, plus Breadcrumb and FAQ on the fiberglass page.
+  - Open Graph and Twitter tags, the live favicons, one H1 per page, and alt text on every image.
+  - A "skip to content" link and visible keyboard focus.
+- **Lighthouse** (performance / accessibility / best practices / SEO):
+
+  | Page | Phone | Desktop |
+  |---|---|---|
+  | Homepage | 94 / 100 / 100 / 66 | 100 / 100 / 100 / 66 |
+  | Fiberglass | 93 / 100 / 100 / 66 | 99 / 100 / 100 / 66 |
+
+  SEO is 66 only because the concept is marked `noindex` so search engines don't index a preview. It scores 100 with that line removed. **Remove the `robots noindex` meta tag at launch.**
 
 ## v2.4: dolly gallery, accordion menu
 
