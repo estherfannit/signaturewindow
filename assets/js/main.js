@@ -35,7 +35,14 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  $$(".rv, .unveil").forEach((el) => io.observe(el));
+  $$(".rv").forEach((el) => io.observe(el));
+  /* Image unveils are checked against the scroll position, not an observer:
+     an element clipped to nothing never counts as visible to an observer. */
+  const unveils = $$(".unveil");
+  const unveil = () => unveils.forEach((el) => {
+    if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add("in");
+  });
+  addEventListener("scroll", unveil, { passive: true }); addEventListener("resize", unveil); unveil();
 
   /* Door carousel with progress bar */
   const car = $("#doorCar");
@@ -89,4 +96,12 @@
     }), { rootMargin: "-45% 0px -50% 0px" });
     links.forEach((a) => { const t = $(a.getAttribute("href")); t && so.observe(t); });
   }
+})();
+
+/* Chat placeholder: every "Chat" control opens the same panel (tawk.to in production) */
+(function () {
+  const panel = document.querySelector(".chat-panel"), bubble = document.querySelector(".chat");
+  if (!panel) return;
+  const toggle = (open) => { panel.hidden = !open; bubble.setAttribute("aria-expanded", open); };
+  document.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => toggle(panel.hidden)));
 })();
