@@ -6,7 +6,7 @@ v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [C
 
 ## v2.5: stacked sections, 3-photo dolly, SEO and speed pass
 
-- **Stacked scrolling:** each section stays pinned while the next slides up over it, and the one underneath darkens slightly as it's covered. Tall sections scroll all the way through before they pin, so no content is skipped. Visitors with "reduce motion" on get a normal scroll.
+- **Stacked scrolling:** each section stays pinned while the next slides up over it, and the one underneath darkens slightly as it's covered. Tall sections scroll all the way through before they pin, so no content is skipped. Visitors with "reduce motion" on get a normal scroll. On the homepage the stack ends at the photo section: from "Replacement Windows for Seattle Area Homes" down, the page scrolls normally (the section carries `data-stack-end`). The fiberglass page still stacks all the way down.
   - **For the Elementor build:** set each section (container) to Motion Effects → Sticky: Top, offset 0, and give the containers a rising z-index. The darkening is optional (a small HTML widget script, `stack` block at the top of `assets/js/main.js`).
 - **Dolly gallery:** now three photos (waterfront slider, arched window, installer with Infinity window).
 - **Special-offer bar:** removed from both pages.

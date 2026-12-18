@@ -6,7 +6,7 @@
 /* Stacked sections. A sticky section can't be scrolled to by its own id,
    so each id moves to a plain marker placed just before its section. */
 (function () {
-  const secs = [...document.querySelectorAll("main > section")];
+  let secs = [...document.querySelectorAll("main > section")];
   secs.forEach((sec) => {
     if (!sec.id) return;
     const m = document.createElement("span");
@@ -14,13 +14,21 @@
     sec.before(m);
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* Stacking stops at the section marked data-stack-end: it and everything
+     after it scroll normally. The section just before it closes the stack
+     (covers the previous one, but is not pinned itself). */
+  const all = secs;
+  const end = all.findIndex((s) => s.hasAttribute("data-stack-end"));
+  if (end > 0) { secs = all.slice(0, end - 1); all[end - 1].classList.add("stack-last"); }
+  secs.forEach((s) => s.classList.add("stack"));
   const shades = secs.map((sec) => { const d = document.createElement("i"); d.className = "stack-shade"; d.setAttribute("aria-hidden", "true"); sec.appendChild(d); return d; });
   const tops = () => secs.forEach((sec) => { sec.style.top = Math.min(0, innerHeight - sec.offsetHeight) + "px"; });
   let ticking = false;
   const shade = () => {
     ticking = false;
-    for (let i = 0; i < secs.length - 1; i++) {
-      const t = secs[i + 1].getBoundingClientRect().top;
+    for (let i = 0; i < secs.length; i++) {
+      const next = all[all.indexOf(secs[i]) + 1]; if (!next) continue;
+      const t = next.getBoundingClientRect().top;
       const k = t >= innerHeight ? 0 : Math.min(1, (innerHeight - t) / innerHeight);
       const o = (k * 0.6).toFixed(3);
       if (shades[i].style.opacity !== o) shades[i].style.opacity = o;

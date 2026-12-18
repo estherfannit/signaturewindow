@@ -572,11 +572,14 @@ strong, b { font-weight: 500; }
 /* Stacked sections: each section holds its place while the next one slides
    over it. Pure CSS position: sticky; main.js sets each section's sticky
    offset so tall sections finish scrolling before they hold, and shades the
-   one being covered. (Elementor: Motion Effects > Sticky, or the same few
+   one being covered. A section marked data-stack-end, and everything after it,
+   scrolls normally. (Elementor: Motion Effects > Sticky, or the same few
    lines of CSS/JS in an HTML widget.) */
 @media (prefers-reduced-motion: no-preference) {
-  main > section { position: sticky !important; top: 0; }
-  main > section + section, main > .anchor + section { box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
+  main > section.stack { position: sticky !important; top: 0; }
+  /* unpinned sections must still paint above the pinned ones they scroll over */
+  main > section:not(.stack) { position: relative; }
+  main > section.stack + section, main > .anchor + section.stack, main > section.stack-last { box-shadow: 0 -30px 60px -20px rgba(0,0,0,.45); }
   .stack-shade { position: absolute; inset: 0; z-index: 30; background: #050607; opacity: 0; pointer-events: none; }
 }
 .anchor { display: block; height: 0; scroll-margin-top: 70px; }
