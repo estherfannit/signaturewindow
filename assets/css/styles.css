@@ -472,8 +472,8 @@ strong, b { font-weight: 500; }
    black section
    ========================================================================== */
 .hero-eyebrow { display: inline-flex; align-items: center; gap: 16px; font: 600 clamp(13px, 1.05vw, 16px)/1.3 var(--statement); letter-spacing: .22em; text-transform: uppercase; color: #fff; margin-bottom: clamp(18px, 2vw, 28px); }
-.hero-eyebrow::before { content: ""; width: 38px; height: 2px; background: linear-gradient(90deg, var(--sky-deep), var(--ember)); }
-.hero-cap .hero-title--line { font-size: clamp(40px, 5.2vw, 88px); max-width: 17ch; margin: 0; }
+.hero-eyebrow::before { content: ""; width: 38px; height: 2px; background: var(--ember); }
+.hero-cap .hero-title--line { font-size: clamp(36px, 4.3vw, 72px); max-width: 18ch; margin: 0; }
 .seo-h1 { font: 500 12px/1.5 var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--text-light-mute); margin: 0 0 clamp(50px, 6vw, 90px); padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.1); }
 
 /* The gradient from the doors section, on every black section */
@@ -497,6 +497,57 @@ strong, b { font-weight: 500; }
 @media (max-width: 820px) { .hero-cap .hero-title--line { font-size: clamp(34px, 9.4vw, 52px); } }
 @media (max-width: 820px) {
   .hero .hero-cap { bottom: 196px; }
-  .hero-cap .hero-title--line { font-size: clamp(30px, 8.4vw, 46px); max-width: none; }
+  .hero-cap .hero-title--line { font-size: clamp(28px, 7.6vw, 40px); max-width: none; }
   .hero-eyebrow { letter-spacing: .16em; font-size: 12px; }
 }
+
+/* ==========================================================================
+   v2.4: dolly gallery, accordion menu
+   ========================================================================== */
+/* Dolly gallery: the section is tall; its stage sticks to the screen while
+   the photos travel through depth. Elementor: an HTML widget with this CSS/JS
+   (or a Lottie/GSAP-free embed); no plugin needed. */
+.dolly { position: relative; height: calc(var(--n) * 70vh + 100vh); }
+.dolly-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1100px; perspective-origin: 50% 45%; }
+.dolly-quote { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(480px, 84vw); margin: 0; text-align: center;
+  font: italic 400 clamp(24px, 2.4vw, 38px)/1.3 var(--serif); color: var(--text-light); }
+.dolly-quote .label { display: block; margin-top: 22px; font-style: normal; }
+.dolly-track { position: absolute; inset: 0; transform-style: preserve-3d; }
+.dolly-card { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(25vw, 360px); margin: 0; transform-style: preserve-3d; will-change: transform, opacity; opacity: 0; }
+.dc-frame { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 6px; border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 40px 80px -24px rgba(0,0,0,.9), 0 0 40px rgba(43,75,128,.18); background: var(--ink-800); }
+.dc-frame img { width: 100%; height: 100%; object-fit: cover; }
+.dc-num { position: absolute; top: 14px; left: 14px; font: 500 11px/1 var(--body); letter-spacing: .2em; color: #fff; background: rgba(11,12,14,.6); border: 1px solid rgba(173,98,0,.6); padding: 7px 10px; border-radius: 30px; backdrop-filter: blur(6px); }
+.dolly-card figcaption { margin-top: 14px; font-size: 13px; letter-spacing: .04em; color: var(--text-light-mute); }
+.dolly-bar { position: absolute; left: 50%; bottom: 40px; width: 160px; height: 1px; transform: translateX(-50%); background: rgba(255,255,255,.18); }
+.dolly-bar i { position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--ember); }
+@media (max-width: 820px) {
+  .dolly-card { width: 54vw; top: 63%; }
+  .dolly-quote { top: 26%; font-size: 19px; }
+  .dolly-quote .label { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dolly { height: auto; } .dolly-stage { position: static; height: auto; overflow: visible; padding: var(--sec) var(--gutter); }
+  .dolly-quote { position: static; transform: none; margin: 0 auto 60px; }
+  .dolly-track { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .dolly-card { position: static; width: auto; opacity: 1; transform: none !important; }
+}
+
+/* Menu: headings toggle their links; click the photo or empty space to close */
+.menu-open .announce { opacity: 0; pointer-events: none; }
+.menu-nav { grid-template-columns: 1fr; gap: 0; max-width: 640px; padding-top: 140px; }
+.m-group { border-bottom: 1px solid rgba(255,255,255,.1); }
+.m-head { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; color: var(--text-light); cursor: pointer;
+  padding: 20px 0; font: 300 clamp(26px, 2.3vw, 36px)/1.1 var(--display); text-align: left; transition: color .3s; }
+.m-head:hover, .m-head[aria-expanded="true"] { color: #fff; }
+.m-head i { position: relative; width: 16px; height: 16px; flex: none; }
+.m-head i::before, .m-head i::after { content: ""; position: absolute; left: 0; top: 50%; width: 16px; height: 1.5px; background: var(--ember-light); transition: transform .4s var(--ease); }
+.m-head i::after { transform: rotate(90deg); }
+.m-head[aria-expanded="true"] i::after { transform: rotate(0deg); }
+.menu-nav .m-list { display: grid; gap: 4px; overflow: hidden; max-height: 0; opacity: 0; padding-left: 2px; transition: max-height .55s var(--ease), opacity .4s, padding .55s var(--ease); }
+.m-group.open .m-list { max-height: 420px; opacity: 1; padding-bottom: 22px; }
+.menu-nav .m-list a { font-size: clamp(17px, 1.3vw, 20px); color: var(--text-light-mute); }
+.menu-nav .m-list a:hover { color: var(--ember-light); }
+.menu-side { cursor: pointer; }
+.menu-side .info { cursor: auto; }
+@media (max-width: 820px) { .menu-nav { padding-top: 110px; } .m-head { font-size: 24px; padding: 16px 0; } }

@@ -28,7 +28,20 @@
     const open = document.body.classList.toggle("menu-open");
     burger.setAttribute("aria-expanded", open);
   });
-  $$(".menu a").forEach((a) => a.addEventListener("click", () => document.body.classList.remove("menu-open")));
+  const closeMenu = () => { document.body.classList.remove("menu-open"); burger && burger.setAttribute("aria-expanded", false); };
+  $$(".menu a").forEach((a) => a.addEventListener("click", closeMenu));
+  /* Accordion: one heading open at a time */
+  $$(".m-head").forEach((h) => h.addEventListener("click", () => {
+    const g = h.parentElement, open = !g.classList.contains("open");
+    $$(".m-group").forEach((x) => { x.classList.remove("open"); $(".m-head", x).setAttribute("aria-expanded", false); });
+    if (open) { g.classList.add("open"); h.setAttribute("aria-expanded", true); }
+  }));
+  /* Close by clicking the photo or any empty space beside the menu */
+  const menu = $(".menu");
+  menu && menu.addEventListener("click", (e) => {
+    if (e.target.closest(".m-group, .info")) return;
+    closeMenu();
+  });
   addEventListener("keydown", (e) => { if (e.key === "Escape") document.body.classList.remove("menu-open"); });
 
   /* Reveal on scroll */
@@ -114,4 +127,41 @@
   if (!panel) return;
   const toggle = (open) => { panel.hidden = !open; bubble.setAttribute("aria-expanded", open); };
   document.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => toggle(panel.hidden)));
+})();
+
+/* Dolly gallery: photos stacked in depth, flown through on scroll */
+(function () {
+  const sec = document.querySelector(".dolly");
+  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cards = [...sec.querySelectorAll(".dolly-card")], bar = sec.querySelector(".dolly-bar i");
+  const n = cards.length, GAP = 900, FAR = 2600, NEAR = 520;
+  cards.forEach((c) => { const i = c.querySelector("img"); if (i) i.loading = "eager"; });
+  let ticking = false;
+  const draw = () => {
+    ticking = false;
+    const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / run));
+    const cam = -FAR * 0.55 + p * ((n - 1) * GAP + FAR * 0.55 + NEAR);
+    const wide = innerWidth > 820, xOff = wide ? 30 : 12;
+    cards.forEach((c, i) => {
+      const left = c.classList.contains("is-left");
+      const z = -i * GAP + cam;
+      let o;
+      if (z < -FAR) o = 0;
+      else if (z < 0) o = Math.pow((z + FAR) / FAR, 1.4);
+      else if (z < NEAR) o = 1 - Math.pow(z / NEAR, 1.2);
+      else o = 0;
+      const push = z > 0 ? (z / NEAR) * 10 : 0;
+      /* keep each photo in its lane: offset the pull of perspective toward the centre */
+      const lane = z < 0 ? 1 + (-z / 1100) * (wide ? 0.85 : 0.4) : 1;
+      const x = (left ? -1 : 1) * (xOff * lane + push);
+      const y = left ? -4 : 4;
+      c.style.transform = `translate(-50%, -50%) translate3d(${x}vw, ${y}vh, ${z.toFixed(0)}px) rotateY(${left ? 6 : -6}deg)`;
+      c.style.opacity = o.toFixed(3);
+      c.style.zIndex = String(z < -500 ? 0 : 1000 + Math.round(z));
+    });
+    if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); draw();
 })();

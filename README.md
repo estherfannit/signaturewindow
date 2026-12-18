@@ -1,8 +1,15 @@
-# Signature Window & Door: website design concept, v2.3
+# Signature Window & Door: website design concept, v2.4
 
 A clickable concept for the redesign. Open `index.html` (homepage) and `windows/fiberglass/index.html` (Fiberglass Windows, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
 v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [Coates Design](https://coatesdesign.com/), [Needham Construction](https://www.needhamconstruction.net/) and [RW Anderson Homes](https://rwandersonhomes.com/).
+
+## v2.4: dolly gallery, accordion menu
+
+- **Photo section (under "Discover The Signature Difference"):** now a dolly gallery, modeled on React Bits' Dolly Gallery. The section pins while you scroll, and six job photos fly toward you out of the depth, alternating left and right, with the Robert Horn review in the middle. An orange bar shows progress. On phones the review sits at the top and the photos fly through below it. People with "reduce motion" turned on see a plain grid instead.
+  - **For the Elementor build:** the React Bits component needs React, GSAP and Tailwind, which Elementor doesn't run. This concept rebuilds the effect in about 40 lines of plain JavaScript and CSS (`assets/js/main.js`, `.dolly` in `assets/css/styles.css`). That goes into an HTML widget with no plugin.
+- **Hero:** the line next to "Signature Window & Door Replacement" is the button orange, and the headline is a size smaller.
+- **Menu:** each heading (Windows, Doors, About, Case Studies, Brand, Gallery) opens its links, one at a time. The menu closes with the X, the Escape key, or a click on the photo or any empty space. The special-offer bar no longer shows over the open menu.
 
 ## v2.3: live-site hero layout, gradient on every black section
 
