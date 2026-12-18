@@ -76,7 +76,7 @@ strong, b { font-weight: 500; }
 .txt-link:hover { color: var(--ember); }
 
 /* Announcement bar ------------------------------------------------------- */
-.announce { background: var(--ink-950); color: var(--text-light-mute); border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, var(--sky-deep) 30%, var(--ember) 70%, transparent) 1; font-size: 13px; letter-spacing: .04em; text-align: center; padding: 10px var(--gutter); position: relative; z-index: 61; }
+.announce { background: var(--ink-950); color: var(--text-light-mute); border-bottom: 1px solid transparent; border-bottom-color: var(--ember); font-size: 13px; letter-spacing: .04em; text-align: center; padding: 10px var(--gutter); position: relative; z-index: 61; }
 .announce b { color: #fff; font-weight: 500; }
 .announce a { color: var(--ember-light); font-weight: 500; margin-left: 8px; }
 
@@ -383,7 +383,7 @@ strong, b { font-weight: 500; }
 
 /* Repeated book / call / chat band, in the live site's brand blue */
 .cta-band { background: radial-gradient(70% 140% at 0% 0%, rgba(43,75,128,.38), transparent 60%), radial-gradient(50% 120% at 100% 100%, rgba(173,98,0,.16), transparent 60%), var(--ink-950); color: #fff; position: relative; overflow: hidden; }
-.cta-band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: linear-gradient(90deg, transparent, var(--sky-deep) 25%, var(--ember) 75%, transparent); }
+.cta-band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--ember); }
 .cta-in { display: flex; justify-content: space-between; align-items: center; gap: 30px 50px; flex-wrap: wrap; padding-block: clamp(46px, 5vw, 70px); }
 .cta-band .label { color: var(--sky); }
 .cta-phone { display: block; margin: 14px 0 8px; font: 700 clamp(28px, 3vw, 44px)/1.1 var(--statement); letter-spacing: -.02em; color: #fff; text-decoration: none; }
@@ -453,7 +453,7 @@ strong, b { font-weight: 500; }
 .gcar-sec .car-ctrl button { color: #fff; border-color: rgba(255,255,255,.35); }
 .gcar-sec .car-ctrl button:hover { background: #fff; color: var(--ink-900); }
 .gcar-sec .car-progress { background: rgba(255,255,255,.15); }
-.gcar-sec .car-progress i { background: linear-gradient(90deg, var(--sky-deep), var(--ember)); }
+.gcar-sec .car-progress i { background: var(--ember); }
 
 .gcar { gap: 22px; padding-block: 30px 10px; scroll-snap-type: x mandatory;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
@@ -464,7 +464,7 @@ strong, b { font-weight: 500; }
     linear-gradient(180deg, rgba(11,12,14,0) 30%, rgba(11,12,14,.92) 100%),
     linear-gradient(150deg, rgba(43,75,128,.45) 0%, rgba(43,75,128,0) 45%, rgba(173,98,0,.35) 100%); }
 .gcar .tile::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 3px;
-  background: linear-gradient(90deg, var(--sky-deep), var(--sky), var(--ember)); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); }
+  background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); }
 .gcar .tile.is-on { transform: none; opacity: 1; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
 .gcar .tile.is-on::before { transform: scaleX(1); }
 .gcar .tile .t-num { color: var(--ember-light); }
