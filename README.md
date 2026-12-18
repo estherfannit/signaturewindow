@@ -1,23 +1,29 @@
-# Signature Window & Door: website design concept, v2.1
+# Signature Window & Door: website design concept, v2.2
 
 A clickable concept for the redesign. Open `index.html` (homepage) and `windows/fiberglass/index.html` (Fiberglass Windows, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
 v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [Coates Design](https://coatesdesign.com/), [Needham Construction](https://www.needhamconstruction.net/) and [RW Anderson Homes](https://rwandersonhomes.com/).
 
+## v2.2: black base, quiet brand accents, gradient door carousel
+
+- **Black base:** dark sections are near-black again, as in v2. Signature's blue, the landing-page amber and white show up only as accents: hairlines, labels, stars, buttons and soft color glows.
+- **Hero font:** Inter Tight Bold, a straight, tightly spaced sans-serif. It is also used for the phone number and the video band.
+- **Entry and Patio Doors:** a gradient carousel. The section has a soft blue glow at top left and an amber glow at bottom right. The cards carry a blue-to-amber tint, the card in the center is enlarged with a blue-to-amber underline, and the cards fade out at both edges. The arrows move one card at a time; swiping works too. Build it with the Elementor Pro Carousel widget, setting "center slide" and "fade edges" with CSS, no plugin.
+
 ## v2.1: brand colors, statement hero, the brief's checklist
 
 - **Hero:** the live site's hero copy, "Signature Window & Door Replacement / Providing dedicated service to the Greater Seattle Area since 1999", with the headline set large in Playfair Display.
-- **Brand colors kept:** the dark sections are now Signature's navy (the review hub's navy). The logo keeps its blue window mosaic on dark backgrounds, and the brand blue and logo sky blue are used for labels, the announcement bar and the call-to-action band. The accent is the amber orange from the landing page.
+- **Brand colors kept:** the logo keeps its blue window mosaic on dark backgrounds; brand blue and the logo's sky blue are used as accents (v2.2 moved the base back to black). The accent is the amber orange from the landing page.
 - **Fix:** the staggered photos under "Discover The Signature Difference" didn't appear on a real visit. They do now.
 
 | What the brief asks for | Where it is |
 |---|---|
 | A full redesign, not a refresh | New layout on both pages |
 | Layered pages, motion on scroll, video in the hero and key pages | Staggered photos with parallax and scroll reveals; video hero on the homepage; a video band and "Watch our story" film on the fiberglass page |
-| Accent colors, starting from the landing-page orange, while keeping the brand colors | Navy, brand blue and sky blue from the logo and live site, with the landing page's amber on every button, star and key number |
+| Accent colors, starting from the landing-page orange, while keeping the brand colors | A black base with brand blue and sky blue from the logo and live site as accents, with the landing page's amber on every button, star and key number |
 | Full-width layouts with deliberate spacing | Edge-to-edge panels and tiles, with one gutter throughout |
 | A custom, premium look | Serif statement headlines, editorial photo layouts, real job photos |
-| Carry the review hub look across the site | The hub's navy, thin numbers over hairlines, and its 8 ratings (Google, Angi, BBB, Yelp, Facebook, Consumers' Checkbook, Nextdoor) on both pages |
+| Carry the review hub look across the site | The hub's layout: thin numbers over hairlines, and its 8 ratings (Google, Angi, BBB, Yelp, Facebook, Consumers' Checkbook, Nextdoor) on both pages |
 | Clear, repeated ways to book, call and chat | Header button and phone; a Call / Schedule / Chat band (twice on the homepage, once on the fiberglass page); the form; a chat button and panel; a Call / Schedule bar on phones; office hours shown next to the phone number |
 | Fiberglass leads every comparison and the homepage | Fiberglass is the first and largest tile, with an "Infinity from Marvin®" flag; a new homepage band, "Fiberglass vs. Vinyl Windows in Seattle", uses the live fiberglass page's copy |
 
@@ -25,7 +31,7 @@ v2 follows the three sites Danny sent on 12/15 for the premium feel he wants: [C
 
 | Reference | What it does | Where it shows up here |
 |---|---|---|
-| All three | Dark, quiet palette; photography does the talking | Signature navy base with warm stone sections; amber orange for actions |
+| All three | Dark, quiet palette; photography does the talking | Black base with warm stone sections; blue and amber as quiet accents |
 | All three | Full-bleed hero with a small caption, logo and menu icon only | Full-screen footage from Signature's film; headline sits bottom-left |
 | Coates, RW | Light, airy sans-serif with small, letter-spaced uppercase labels | Jost (light) for headings and body, small tracked labels throughout |
 | Coates | Staggered, overlapping photos with lots of empty space and short captions | The photo section under "Discover The Signature Difference" |
@@ -49,15 +55,15 @@ All copy is the current site's copy, unchanged: the homepage, the Fiberglass Win
 
 | Token | Hex | Use |
 |---|---|---|
-| Midnight Navy | `#0a1828` | Footer, deepest panels |
-| Signature Navy | `#112337` | Main dark sections (the review hub's navy) |
-| Brand Blue | `#2b4b80` | Call-to-action band, announcement bar (live site buttons) |
-| Sky Blue | `#5cc0e8` (details), `#0a9bc7` (bar) | Labels on navy, hairlines (logo and live site) |
+| Night | `#0b0c0e` | Footer, deepest panels, announcement bar |
+| Black | `#131518` | Main dark sections |
+| Brand Blue | `#2b4b80` | Soft glows (doors carousel, call-to-action band), card tints |
+| Sky Blue | `#5cc0e8` (details), `#0a9bc7` (bar) | Labels on black, hairlines (logo and live site) |
 | Stone | `#f5f2ec` | Light sections |
-| Accent (landing-page amber) | `#ad6200` buttons, `#efa14a` on navy | Buttons, stars, key numbers. The landing page's amber is `#b56a00`; it's deepened slightly so white button text passes AA contrast |
+| Accent (landing-page amber) | `#ad6200` buttons, `#efa14a` on black | Buttons, stars, key numbers. The landing page's amber is `#b56a00`; it's deepened slightly so white button text passes AA contrast |
 | Text on light | `#1d2322` | Body copy |
 
-Fonts: **Playfair Display** (hero headlines, video band and phone number), **Jost** (headings and body) and **Cormorant Garamond Italic** (quotes and reviews), all from Google Fonts. Logo on dark backgrounds: `assets/img/logo-light.png` (white script, blue mosaic kept).
+Fonts: **Inter Tight Bold** (hero headlines, video band and phone number), **Jost** (headings and body) and **Cormorant Garamond Italic** (quotes and reviews), all from Google Fonts. Logo on dark backgrounds: `assets/img/logo-light.png` (white script, blue mosaic kept).
 
 ## Motion (all native Elementor Pro, no custom plugins)
 Background video (section background video), sticky header that turns solid (header scroll effect), full-screen menu (Popup), reveals and image "unveil" on scroll (Entrance Animations or Motion Effects), gentle parallax (Motion Effects), door carousel (Carousel widget), before-and-after slider (small HTML widget), film pop-up (Video lightbox).

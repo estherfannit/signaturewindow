@@ -53,9 +53,19 @@
       bar.style.width = (w * 100) + "%";
       bar.style.left = (max ? (car.scrollLeft / max) * (100 - w * 100) : 0) + "%";
     };
-    car.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+    const cards = $$(".tile", car);
+    const focus = () => {
+      const mid = car.getBoundingClientRect().left + car.clientWidth / 2;
+      let best = cards[0], d = Infinity;
+      cards.forEach((t) => { const r = t.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < d) { d = x; best = t; } });
+      cards.forEach((t) => t.classList.toggle("is-on", t === best));
+    };
+    car.addEventListener("scroll", () => { upd(); focus(); }, { passive: true });
+    addEventListener("resize", () => { upd(); focus(); }); upd(); focus();
+    /* start on the second card so the carousel reads as a carousel */
+    if (cards[1] && car.classList.contains("gcar")) car.scrollLeft = cards[1].offsetLeft - (car.clientWidth - cards[1].offsetWidth) / 2;
     $$("[data-car]").forEach((b) => b.addEventListener("click", () =>
-      car.scrollBy({ left: (b.dataset.car === "next" ? 1 : -1) * car.clientWidth * 0.6, behavior: "smooth" })));
+      car.scrollBy({ left: (b.dataset.car === "next" ? 1 : -1) * (cards[0].offsetWidth + 22), behavior: "smooth" })));
   }
 
   /* Before / after slider with room tabs */
