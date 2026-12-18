@@ -1,7 +1,7 @@
 # Signature Window & Door: website design concept (Dec 22 deliverable)
 
 A clickable concept for the redesign, built from the Dec 15 recap and Danny's 12/15 email.
-Open `index.html` (homepage) and `fiberglass-windows.html` (interior service page, the top-priority page) in a browser.
+Open `index.html` (homepage) and `windows/fiberglass/index.html` (interior service page, the top-priority page) in a browser. The fiberglass page sits at the same path as the live URL, `/windows/fiberglass/`.
 
 ## What's in the concept
 
@@ -19,7 +19,7 @@ Open `index.html` (homepage) and `fiberglass-windows.html` (interior service pag
 11. Monthly promotion band, service-area map, FAQ (which also feeds the chatbot) and footer CTA.
 12. Floating chat (stand-in for tawk.to) and a sticky Call / Book bar on mobile.
 
-**Fiberglass Windows** (`fiberglass-windows.html`)
+**Fiberglass Windows** (`windows/fiberglass/index.html`)
 - Video-ready hero, sticky jump navigation.
 - A callout for the vinyl searcher: it validates the vinyl search, then makes the case for fiberglass.
 - Three feature rows (weather, slim frames, full-frame installation).
@@ -50,13 +50,23 @@ Using warm stone, orange and fir alongside the brand blue keeps Signature visual
 - Logo marquee and spinning badge → a small CSS snippet in Site Settings → Custom CSS
 - Background video in the hero → Section background video
 
-## Placeholders to swap before Tuesday
-- **Imagery:** the gradient panels are labeled with the shot they stand in for (team photo, Marvin library PNW shot, and so on). Replace them with Signature's own photos and video first, then the Marvin library, avoiding palm trees and desert.
-- **Phone number:** `(206) 000-0000` is a placeholder. Use the tracked number.
-- **Reviews:** sample copy, marked as such. Pull real reviews from the review hub.
-- **Promotion:** placeholder. Pull this month's from the specials doc.
-- **Logo:** the "S" mark is a stand-in for Signature's real logo.
-- **Links:** service links are `#`. In the build every page keeps its existing URL.
+## Real content now in the concept (pulled from signaturewindow.com)
+- **Logo:** Signature's logo, shown white over dark sections and in full color on the light header.
+- **Hero video:** a 22-second muted loop cut from Signature's own brand film (van, truck, in-home consult, cutting station, Infinity sticker, installs). "Meet Brent & Danny" opens the full 2-minute film. Both are in `assets/video/`.
+- **Photos:** Signature's own consultation and installer shots, the Shoreline case study's before-and-after pairs, and gallery images from the Marvin library.
+- **Phone:** (253) 887-7792, the number on the live site. Swap in the tracked number at build.
+- **Reviews:** short excerpts of real reviews from the review hub, with reviewer names and sources as published there.
+- **Stats:** 4.9 stars, 620+ reviews, A+ BBB since 2000, office in Kent, WA.
+- **Promotion:** the December special, up to 20% off the entire order, minimum 2 windows or 1 door.
+- **Warranty wording:** matches the live site: a *Limited* Lifetime Product Warranty and a Lifetime Installation Warranty. The recap says "lifetime warranty on both"; please confirm the exact wording with Brent before launch.
+- **SEO:** both pages use the live titles and meta descriptions.
+- **Links:** nav, service, service-area and footer links point to the live URLs.
+
+## Still to swap or confirm
+- The team headshots and other Drive library photos aren't used yet. They'd suit the About page.
+- The garage fire door card uses a door-installer photo. Swap in a real fire-door shot if Signature has one.
+- A few in-copy links (vinyl comparison, blog) are still `#` because the live URL wasn't confirmed.
+- The booking widget and chat are front-end mockups (see production notes).
 
 ## Production notes
 - **Booking:** Elementor multi-step form → booking tool → MarketSharp lead with the appointment time. The old calendar is gone, so this needs the new tool.

@@ -469,3 +469,33 @@ em.accent, .accent-i { font-style: italic; color: var(--ember); }
   .hero .ph-label, .hero-scroll { display: none; }
   .stack { margin-bottom: 20px; }
 }
+
+/* Real logo: white on dark/overlay, full colour once the header is solid */
+.logo-img { height: 52px; width: auto; transition: filter .4s; }
+.header--overlay:not(.is-solid) .logo-img, .footer .logo-img { filter: brightness(0) invert(1); }
+.footer .logo-img { height: 52px; }
+
+/* Real photography inside media blocks */
+.hero .bg video { width: 100%; height: 100%; object-fit: cover; }
+.svc > img { width: 100%; height: 100%; object-fit: cover; }
+.proj .ba img, .coll .media img, .page-hero .bg img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.page-hero .bg img { animation: kenburns 24s ease-in-out infinite alternate; }
+
+/* Brand film modal */
+.film-modal { position: fixed; inset: 0; z-index: 100; background: rgba(11,26,46,.92); display: grid; place-items: center; padding: 4vw; }
+.film-modal[hidden] { display: none; }
+.film-modal video { width: min(1100px, 100%); border-radius: 18px; box-shadow: 0 40px 100px -30px #000; }
+.film-close { position: absolute; top: 20px; right: 24px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #fff; font-size: 28px; cursor: pointer; }
+/* Stronger wash on the left so the headline reads over live footage */
+.hero::before { background:
+  linear-gradient(90deg, rgba(11,26,46,.82) 0%, rgba(11,26,46,.55) 45%, rgba(11,26,46,.15) 75%),
+  linear-gradient(180deg, rgba(11,26,46,.5) 0%, rgba(11,26,46,0) 30%, rgba(11,26,46,.7) 100%); }
+@media (max-width: 760px) { .hero::before { background: linear-gradient(180deg, rgba(11,26,46,.6), rgba(11,26,46,.85)); } }
+.hero-scroll { display: none; }
+.h-scroll { scroll-padding-inline: var(--pad-x); }
+.proj .link-arrow { white-space: nowrap; align-self: start; }
+.review.big blockquote { font-size: clamp(22px, 2vw, 28px); }
+.page-hero::before { background: linear-gradient(90deg, rgba(11,26,46,.94) 0%, rgba(11,26,46,.82) 45%, rgba(11,26,46,.25) 80%, rgba(11,26,46,.1) 100%); }
+.page-hero .bg img { object-position: 70% center; }
+.page-hero .lede { color: #fff; text-shadow: 0 1px 12px rgba(11,26,46,.6); }
+@media (max-width: 760px) { .logo-img { height: 42px; } }

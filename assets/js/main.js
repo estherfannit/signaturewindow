@@ -114,3 +114,17 @@
     jumps.forEach((a) => { const t = $(a.getAttribute("href")); if (t) so.observe(t); });
   }
 })();
+
+/* Brand film modal */
+(function () {
+  const modal = document.getElementById("film");
+  if (!modal) return;
+  const video = modal.querySelector("video");
+  const close = () => { modal.hidden = true; video.pause(); };
+  document.querySelectorAll("[data-film]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); modal.hidden = false; video.play().catch(() => {});
+  }));
+  modal.querySelector(".film-close").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+})();
